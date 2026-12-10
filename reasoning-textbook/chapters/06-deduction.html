@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Deduction — when the story has no choice – Reasoning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../exercises/06-deduction-exercises.html" rel="next">
+<link href="../exercises/05-two-rationalities-exercises.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-two-rationalities.html">Part II — Structural rationality: making beliefs fit together</a></li><li class="breadcrumb-item"><a href="../chapters/06-deduction.html"><span class="chapter-title">Deduction — when the story has no choice</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Reasoning</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/cslassiter" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding: what reasoning is for</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-understanding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/01-understanding-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-argument-styles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/02-argument-styles-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-argument-basics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/03-argument-basics-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-language-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Saying what you mean — language tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/04-language-tools-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Saying what you mean — language tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Structural rationality: making beliefs fit together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-two-rationalities.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/05-two-rationalities-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-deduction.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/06-deduction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/07-probability-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Substantive rationality: responding to reasons</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reasons.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/08-reasons-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-narratives.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/09-narratives-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Values — what makes things matter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/10-values-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Values — what makes things matter</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Induction: reasoning under risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-induction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning under risk — induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/11-induction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning under risk — induction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Analogies and metaphors: reasoning by likeness</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-analogies-metaphors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analogies and metaphors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/12-analogies-metaphors-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Analogies and metaphors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Reasoning together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-reasoning-together.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/13-reasoning-together-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Coda</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-coda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Coda: pulling it together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/14-coda-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Coda — pulling it together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fallacies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fallacy index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Symbols and notation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/argument-forms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Argument forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#a-game-with-letters" id="toc-a-game-with-letters" class="nav-link active" data-scroll-target="#a-game-with-letters">A game with letters</a></li>
+  <li><a href="#valid-sound-and-the-gap-between-them" id="toc-valid-sound-and-the-gap-between-them" class="nav-link" data-scroll-target="#valid-sound-and-the-gap-between-them">Valid, sound, and the gap between them</a></li>
+  <li><a href="#filling-in-what-nobody-said" id="toc-filling-in-what-nobody-said" class="nav-link" data-scroll-target="#filling-in-what-nobody-said">Filling in what nobody said</a></li>
+  <li><a href="#conditionals-constrained-storytelling" id="toc-conditionals-constrained-storytelling" class="nav-link" data-scroll-target="#conditionals-constrained-storytelling">Conditionals: constrained storytelling</a></li>
+  <li><a href="#four-kinds-of-connection" id="toc-four-kinds-of-connection" class="nav-link" data-scroll-target="#four-kinds-of-connection">Four kinds of connection</a></li>
+  <li><a href="#have-to-haves-and-all-it-takes" id="toc-have-to-haves-and-all-it-takes" class="nav-link" data-scroll-target="#have-to-haves-and-all-it-takes">Have-to-haves and all-it-takes</a></li>
+  <li><a href="#now-the-symbols" id="toc-now-the-symbols" class="nav-link" data-scroll-target="#now-the-symbols">Now the symbols</a></li>
+  <li><a href="#the-six-patterns" id="toc-the-six-patterns" class="nav-link" data-scroll-target="#the-six-patterns">The six patterns</a></li>
+  <li><a href="#two-counterfeits" id="toc-two-counterfeits" class="nav-link" data-scroll-target="#two-counterfeits">Two counterfeits</a></li>
+  <li><a href="#truth-tables-briefly" id="toc-truth-tables-briefly" class="nav-link" data-scroll-target="#truth-tables-briefly">Truth tables, briefly</a></li>
+  <li><a href="#consistency-tautology-and-the-securest-premises" id="toc-consistency-tautology-and-the-securest-premises" class="nav-link" data-scroll-target="#consistency-tautology-and-the-securest-premises">Consistency, tautology, and the securest premises</a></li>
+  <li><a href="#arguments-about-groups" id="toc-arguments-about-groups" class="nav-link" data-scroll-target="#arguments-about-groups">Arguments about groups</a></li>
+  <li><a href="#the-masked-man" id="toc-the-masked-man" class="nav-link" data-scroll-target="#the-masked-man">The masked man</a></li>
+  <li><a href="#thought-experiments-and-their-kin" id="toc-thought-experiments-and-their-kin" class="nav-link" data-scroll-target="#thought-experiments-and-their-kin">Thought experiments and their kin</a></li>
+  <li><a href="#the-chain-and-its-weakest-link" id="toc-the-chain-and-its-weakest-link" class="nav-link" data-scroll-target="#the-chain-and-its-weakest-link">The chain and its weakest link</a></li>
+  <li><a href="#a-caution-about-is-and-ought" id="toc-a-caution-about-is-and-ought" class="nav-link" data-scroll-target="#a-caution-about-is-and-ought">A caution about is and ought</a></li>
+  <li><a href="#most-arguments-arent-chains" id="toc-most-arguments-arent-chains" class="nav-link" data-scroll-target="#most-arguments-arent-chains">Most arguments aren’t chains</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-two-rationalities.html">Part II — Structural rationality: making beliefs fit together</a></li><li class="breadcrumb-item"><a href="../chapters/06-deduction.html"><span class="chapter-title">Deduction — when the story has no choice</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-deduction" class="quarto-section-identifier"><span class="chapter-title">Deduction — when the story has no choice</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A few years back, defenders of a federal policy that separated migrant families at the border offered a justification that went like this: immigrants crossing the border illegally are law-breakers. Law-breakers are separated from their kids. So immigrants crossing the border illegally are separated from their kids.</p>
+<p>Put it in standard form, the way you learned in <a href="03-argument-basics.html" class="quarto-xref"><span>The anatomy of arguments</span></a>:</p>
+<div class="line-block">P1. All immigrants crossing the border illegally are law-breakers.<br>
+P2. All law-breakers are separated from their kids.<br>
+C. ∴ All immigrants crossing the border illegally are separated from their kids.</div>
+<p>Feel the click? Grant those two premises and the conclusion isn’t just plausible — it’s <em>forced</em>. There is no way for P1 and P2 to be true and C false. Whatever you think of the policy, the argument has a kind of mechanical tightness that most arguments don’t.</p>
+<p>Now the twist that this whole chapter turns on: that tightness settles almost nothing. The argument is flawless as machinery and, I think, fails anyway — because there’s good reason to doubt both premises. Whether every crossing breaks the law turns on legal questions (about asylum, among other things) that P1 quietly treats as settled. And P2 is flatly false as a universal: speeding parents, jaywalking parents, and tax-dodging parents are not, as a rule, separated from their kids. A perfectly-built argument can still be a bad argument.</p>
+<p>So there are two different questions you can ask of any argument, and they come apart: <em>does the conclusion follow from the premises?</em> and <em>are the premises true?</em> Deduction is the study of the first question. This chapter gives you the machinery for it — and, just as important, teaches you never to mistake it for an answer to the second.</p>
+<p>One more thing before we start, because it’s the frame for everything here. Those two questions line up with the distinction <a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a> just drew. <em>Does the conclusion follow?</em> is a structural question: it asks only whether a set of beliefs fits together — whether you could accept these premises and reject that conclusion without contradicting yourself. <em>Are the premises true?</em> is a substantive question: it asks whether your beliefs answer to the reasons you actually have, and it belongs to Part III (<a href="08-reasons.html" class="quarto-xref"><span>Responding to reasons — substantive rationality</span></a>).</p>
+<p>Deduction is structural rationality’s sharpest tool for all-or-nothing belief, the kind where you either accept a claim or you don’t. What it finds are the places where a set of beliefs is <em>forced</em>: where, if this chapter of the story is true, the next one has to be. Not “probably will be.” Has to be. Most of what you believe comes wrapped in a story — the narratives <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a> described as sitting underneath your beliefs — and most of a story isn’t like that. Finding the few joints that are is exactly what deduction is for.</p>
+<section id="a-game-with-letters" class="level2">
+<h2 class="anchored" data-anchor-id="a-game-with-letters">A game with letters</h2>
+<p>Here’s a toy game, borrowed from Douglas Hofstadter.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> You get one starting string — <strong>MI</strong> — and four rules for making new strings:</p>
+<ol type="1">
+<li>If your string ends in I, you may add a U to the end.</li>
+<li>If your string is M followed by anything (call it <em>x</em>), you may write M<em>xx</em> — that is, double everything after the M.</li>
+<li>If your string contains III, you may replace the III with U.</li>
+<li>If your string contains UU, you may drop the UU.</li>
+</ol>
+<p>That’s the whole game. Starting from MI, can you produce MIU? MUI? MIUUIU? Can you produce MU?</p>
+<p>Spend a few minutes on it. Two things will happen. First, you’ll find yourself <em>deriving</em> strings — MI to MII (rule 2), MII to MIIII (rule 2), MIIII to MUI (rule 3) — each step licensed by a rule, each result guaranteed to be a legal string of the game. Second, you’ll be tempted to cheat — to just write down the string you want — and you’ll notice that cheating produces something meaningless <em>in the game</em>: a string with no pedigree, like a sentence with no grammar.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>One of the target strings above can never be produced, no matter how long you play — and showing <em>that</em> requires stepping outside the game and reasoning <em>about</em> the rules rather than just following them. Which string, and what would such an argument look like? (Hofstadter’s own answer is worth chasing down. [VERIFY])</p>
+</div>
+</div>
+<p>Now the point. The letters mean <em>nothing</em>. There is no subject matter here at all — and yet there is a perfectly sharp difference between following the rules and breaking them, between a string you’re entitled to and a string you just made up. That difference is the subject of this chapter. Deductive logic is what you get when you treat arguments the way the MU game treats strings: ignore what the sentences are <em>about</em> and attend only to their <em>structure</em> and the rules for moving between them.</p>
+<p>Notice this is the move from <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a>, wearing a new outfit. Swapping sentences for letters is exemplification’s highlight-and-obscure trick run deliberately: the letters highlight the inferential skeleton of an argument by obscuring everything else — topic, stakes, feelings, politics. That’s a loss (the obscured content will matter again the moment we ask whether premises are <em>true</em>), and it’s precisely what the tool is for. You can’t see a skeleton through the clothes.</p>
+<p>What does the trade buy you? After years of teaching this, I’d boil it down to this: a formal treatment doesn’t care what a claim says, only whether it’s true or false; it cares about one relationship above all — the one running from premises to conclusion; it gives explicit rules for every move, so you can always go back to basics and check; and because it demands precision, it forces clarity where ordinary talk stays fuzzy. Bertrand Russell liked an example of this last point — updated for local conditions: is “the present king of America is bald” true or false? It seems like it should be one or the other, and neither answer fits. Parse it out and the fog lifts: the sentence claims there <em>is</em> a present king of America, that there’s at most one, and that he’s bald — and the first claim is false, which settles the matter. Or take “I’m angry that someone stole my coffee.” Suppose Susan took it: am I angry at <em>Susan</em>? Suppose no one did — I drank it and forgot. What exactly was I angry at? Precision doesn’t kill these questions; it <em>creates</em> them, and they’re better questions than the fog was.</p>
+<p>One caveat, so you don’t over-invest: deduction cannot do every job. It can’t weigh explanations against each other, and it can’t do the work of an argument from analogy — we’ll take those apart properly in Part IV (<a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>) and Part V (<a href="12-analogies-metaphors.html" class="quarto-xref"><span>Analogies and metaphors</span></a>). It’s a scaffold, not a building.</p>
+</section>
+<section id="valid-sound-and-the-gap-between-them" class="level2">
+<h2 class="anchored" data-anchor-id="valid-sound-and-the-gap-between-them">Valid, sound, and the gap between them</h2>
+<p>Time for the two most important definitions in the chapter. An argument is <strong>valid</strong> when it is impossible for its premises to be true and its conclusion false. An argument is <strong>invalid</strong> when that <em>is</em> possible — when there’s some way, however remote, for the premises to hold and the conclusion to fail. Notice validity says nothing about whether the premises <em>are</em> true. It’s a claim about the plumbing: a valid argument is a truth machine — feed true premises in, and true conclusions are guaranteed to come out. Feed in garbage and the machine makes no promises.</p>
+<p>The word doing all the work there is <em>impossible</em>, and it means something stronger than you might think. Not “unlikely.” Not “far-fetched.” Impossible means there is <em>no coherent story at all</em> — not even a ridiculous one — in which the premises are true and the conclusion false. Talking dogs are allowed. Mars colonies are allowed. If you can tell any consistent story where the premises hold and the conclusion fails, the argument is invalid; if you can’t, and the reason you can’t lies in the argument’s structure, it’s valid.</p>
+<p>An argument is <strong>sound</strong> when it’s valid <em>and</em> all its premises are actually true. Sound arguments are the jackpot: the machinery works and the inputs are good, so the conclusion is true, full stop. This vocabulary follows Matthew J. Van Cleave’s <em>Introduction to Logic and Critical Thinking</em>, the open text this book runs alongside, and it’s worth being pedantic about, because the combinations come apart in every direction:</p>
+<div class="line-block">P1. All whales are mammals.<br>
+P2. All mammals breathe air.<br>
+C. ∴ All whales breathe air.</div>
+<p>Valid and sound. Now:</p>
+<div class="line-block">P1. If broccoli is a fruit, then it has seeds.<br>
+P2. Broccoli is a fruit.<br>
+C. ∴ Broccoli has seeds.</div>
+<p>Valid — the conclusion follows perfectly — and unsound, because P2 is false. And then there’s this specimen:</p>
+<div class="line-block">P1. Grass is green.<br>
+P2. The sky is blue.<br>
+C. ∴ Spokane is in Washington.</div>
+<p>Every sentence in it is true, and the argument is <em>invalid</em> — the premises have nothing to do with the conclusion. True premises, true conclusion, terrible argument. Let that one sink in: validity is about the <em>connection</em>, not the ingredients. An argument isn’t a pile of true sentences; it’s premises <em>supporting</em> a conclusion, and support is exactly what the grass-sky argument lacks.</p>
+<p>Why do philosophers treat deductive arguments as the gold standard? Not because they’re common — most working arguments aren’t deductive, as we’ll see at the end of this chapter. It’s because building one forces every premise into the open. Take the old argument from evil: “there is evil in the world; therefore God doesn’t exist.” As it stands, the conclusion doesn’t follow — something is missing, and the missing piece is the philosophically explosive part: <em>what exactly connects</em> evil’s existence to God’s nonexistence? Some claim like “if God existed, God would prevent all evil”? Weaker? Stronger? Until the connecting premise is stated, there’s nothing to evaluate; once it’s stated, the real argument starts. Deduction’s great service is that it <em>localizes disagreement</em>: faced with a valid argument whose conclusion you reject, you have exactly one honest move — find the premise you deny. No wriggling.</p>
+</section>
+<section id="filling-in-what-nobody-said" class="level2">
+<h2 class="anchored" data-anchor-id="filling-in-what-nobody-said">Filling in what nobody said</h2>
+<p>That last point turns into a practical tool. You met missing premises in <a href="03-argument-basics.html" class="quarto-xref"><span>The anatomy of arguments</span></a>: real arguments almost never state everything. Deduction sharpens the job of reconstructing them, because now you have a target: <strong>supply the premise that makes the argument valid</strong>, then ask whether that premise is true. That’s the principle of charity with teeth — build your opponent the strongest machine their words allow, and only then inspect the parts.</p>
+<p>The most common repair job has a name-brand shape. An enormous amount of everyday arguing takes the form “<em>Y because X</em>”:</p>
+<ul>
+<li>The South lost the Civil War because it lacked sufficient financial resources.</li>
+<li>Native Americans were forced onto reservations because the U.S. government seized their land.</li>
+<li>Middle-class Americans are struggling because the cost of living has risen while wages have stayed flat.</li>
+</ul>
+<p>Each of these converts to the same three-line machine: <em>if X, then Y; X; therefore Y</em>. And here’s the payoff — the conditional premise is where the intellectual action lives, because it carries a <em>working theory</em> that the speaker never said aloud. “The South lost because it lacked financial resources” leans on something like <em>sufficient financial resources are needed to win wars</em> — a hefty theory of war you’re now free to examine (ask a historian about Afghanistan). “Middle-class Americans are struggling because costs rose while wages stayed flat” leans on a theory about what creates financial pressure. The “because” sentence sounded like one claim; the reconstruction shows it was two, and the interesting one was hidden.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Try this in the wild. Next time someone hands you a “because” — in an op-ed, a group chat, your own head — write out the hidden conditional and read it back. “If X, then Y” stated baldly is often much more contestable than the “because” sentence it was smuggled inside. You’ll be amazed how often the speaker won’t sign their own conditional.</p>
+</div>
+</div>
+</section>
+<section id="conditionals-constrained-storytelling" class="level2">
+<h2 class="anchored" data-anchor-id="conditionals-constrained-storytelling">Conditionals: constrained storytelling</h2>
+<p>Since conditionals keep showing up, let’s give them the full treatment. They’ve earned it: the <strong>conditional</strong> — an if…then sentence — is the load-bearing wall of deductive reasoning. The if-part is the <strong>antecedent</strong> (the condition being floated); the then-part is the <strong>consequent</strong> (what’s claimed to follow from it).</p>
+<p>Start with a puzzle about truth. What makes “plants get their energy by photosynthesis” true? Facts about plants — go check. What makes “grass is green” true? Look at grass. What makes “plants get their energy by photosynthesis <em>and</em> grass is green” true? Both checks. Easy. But what makes “<em>if</em> the frost comes early, <em>then</em> the harvest fails” true? You can’t just go look — maybe the frost never comes, and the sentence still seems to be saying something true or false <em>now</em>. A conditional isn’t reporting a fact about the world so much as a fact about how two claims are <em>connected</em>.</p>
+<p>Here’s the way to think about it, and it ties back to the stories underneath your beliefs from <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a>: <strong>a conditional is a piece of constrained storytelling.</strong> It says: <em>if this chapter of the story is true, the next one has to be.</em> When you assert “if the frost comes early, the harvest fails,” you’re claiming that every way the story continues from an early frost runs through a failed harvest — that there’s no coherent continuation where the frost comes and the harvest thrives.</p>
+<p>Two working rules follow from that picture.</p>
+<p>First: <strong>it does not matter whether the antecedent is actually true.</strong> This is the single hardest thing about conditionals for most students. “If reality is a simulation, then nothing you do matters” can be evaluated — argued for, argued against — by someone with no opinion whatsoever about whether reality is a simulation. You’re not asserting the antecedent; you’re <em>supposing</em> it, and asking what the story forces next. (Philosophers spend entire careers inside suppositions they think are false. It’s a strange job.)</p>
+<p>Second: <strong>the story from antecedent to consequent has to run on the antecedent’s own fuel.</strong> If your route from “someone is trustworthy” to some consequent needs extra material, that material had better be either latent in the antecedent — part of what <em>trustworthy</em> means, waiting to be unpacked — or at least consistent with it. Smuggling in cargo the antecedent doesn’t carry is how bad conditionals get built. Often you’ll find you have to tell a fairly long story to get from antecedent to consequent, and that’s not a failure — it’s a diagnostic. Every extra stretch of story you need is a premise your eventual argument will owe.</p>
+<p>So how do you <em>argue for</em> a conditional? Two main ways.</p>
+<p><strong>Rephrase it as a generalization.</strong> “If you study philosophy, you’ll be wealthy” says the same thing as “everyone who studies philosophy is wealthy.” (Check this by asking what would refute each — the same thing: one broke philosophy graduate.) Once rephrased, all the tools for evaluating generalizations apply — and those tools are Part IV’s (<a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>). <em>If A then B</em> and <em>all As are Bs</em> are the same claim in different clothes, which is why deduction and the study of generalizations keep trading examples.</p>
+<p><strong>Unpack the antecedent.</strong> Ask what’s hidden inside it. When we call someone <em>trustworthy</em>, what does that commit us to about them — that they keep confidences? that they do what they say? Follow the unpacking and consequents fall out: “if someone is trustworthy, then they’ll tell you when they can’t keep a promise.” The consequent was inside the antecedent the whole time, like a paint chip’s color: shown, not argued.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>And how do you <em>attack</em> one? Tell a counter-story: a coherent continuation in which the antecedent is true and the consequent false. “If you study, you’ll pass” — story: you study diligently, the exam covers different material, you fail. Antecedent true, consequent false, conditional refuted. The falsifying story is the counterexample method in miniature, and you’ll use it constantly.</p>
+<p>But which counter-stories <em>count</em>? That question has a real answer, and it’s next.</p>
+</section>
+<section id="four-kinds-of-connection" class="level2">
+<h2 class="anchored" data-anchor-id="four-kinds-of-connection">Four kinds of connection</h2>
+<p>Compare these four conditionals:</p>
+<ol type="1">
+<li>If a shape is a triangle, then it has three sides.</li>
+<li>If you add baking soda to vinegar, then the mixture will fizz.</li>
+<li>If today is Friday, then tomorrow is Saturday.</li>
+<li>If it’s wrong to lie, then parents shouldn’t tell their kids that Santa is real.</li>
+</ol>
+<p>All four are if…thens. But the <em>connection</em> each one claims is different in kind, and the difference decides which counter-stories are fair play.</p>
+<p>Sentence 1 posits a <strong>logical connection</strong>: the antecedent makes the consequent true by definition — it’s <em>impossible</em>, in the strictest sense, for something to be a triangle and lack three sides. Against a logical conditional, any coherent story is admissible ammunition, and none will succeed; that’s what being logical buys.</p>
+<p>Sentence 2 posits a <strong>causal connection</strong>: antecedent-events <em>bring about</em> consequent-events, with all the caveats causal claims carry. Now be careful. I can <em>imagine</em> adding baking soda to vinegar and getting no fizz — imagination is cheap. Does that refute the conditional? No — because the conditional never claimed the connection was logical. Against a causal conditional, only stories that respect how the world actually works are admissible: you’d need a real defeater (exhausted vinegar, capped bottle), not a fantasy. This is the takeaway worth underlining: <strong>what it takes to break a conditional depends on the kind of possibility it invokes.</strong></p>
+<p>Sentence 3 posits a <strong>temporal connection</strong> — antecedents come before consequents in some reliable order. Temporal conditionals usually turn out, under pressure, to be either logical (Friday-then-Saturday is true by the calendar’s definitions) or causal (“if you wait ten minutes, you’ll see the doctor” — will you, though?).</p>
+<p>Sentence 4 posits a <strong>normative connection</strong>: it says that if one thing is to be <em>evaluated</em> a certain way, consistency demands another thing be evaluated likewise. To attack it you don’t tell physics stories; you look for a morally relevant difference between the cases (is the Santa ruse relevantly unlike lying?). To defend it you argue there is none. Normative conditionals are consistency engines, and they run on the fuel <a href="10-values.html" class="quarto-xref"><span>Values — what makes things matter</span></a> is about.</p>
+<p>Try the sorting on a hard case: “If the U.S. withdraws its troops, then the region will destabilize.” That’s causal — so it needs causal support (mechanisms, track records, expert judgment), and imagining a peaceful withdrawal refutes nothing. Or this one: “If it was wrong for the last administration to deport people without asylum hearings, then it’s wrong for this one too.” Normative — the whole fight is over whether some difference between administrations is morally relevant, and you should hear alarm bells when the only candidate difference offered is <em>whose side is doing it</em>.</p>
+<p>Keep this four-way sorter handy. It tells you what kind of evidence a conditional owes you — and later chapters supply the evidence kinds: values in <a href="10-values.html" class="quarto-xref"><span>Values — what makes things matter</span></a>, causal arguments in <a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>, analogical support in <a href="12-analogies-metaphors.html" class="quarto-xref"><span>Analogies and metaphors</span></a>.</p>
+</section>
+<section id="have-to-haves-and-all-it-takes" class="level2">
+<h2 class="anchored" data-anchor-id="have-to-haves-and-all-it-takes">Have-to-haves and all-it-takes</h2>
+<p>Conditionals encode a pair of ideas you already use daily: necessary and sufficient conditions. A <strong>necessary condition</strong> is a <em>have-to-have</em>: no liquid counts as coffee unless it’s been soaked in ground coffee beans. A <strong>sufficient condition</strong> is an <em>all-it-takes</em>: suppose Gonzaga changed its admissions policy so that anyone over six feet tall gets in. Then being six-foot-one would be all it takes — sufficient — to be admitted. (Admissions has not returned my calls about this policy.)</p>
+<p>Some conditions are both. To be a natural-born citizen, on the usual telling, you have to have been born in the United States and that’s all it takes. (Lawyers quibble about the edge cases — usefully for us, because the quibble is precisely over whether the condition is really necessary.)</p>
+<p>Now the general law, and it’s worth memorizing: <strong>in any conditional, the antecedent is a sufficient condition for the consequent, and the consequent is a necessary condition for the antecedent.</strong> “If you study, you’ll pass” claims studying is <em>all it takes</em> to pass — and, read from the other end, that passing is <em>guaranteed to come along</em>: there’s no studying-without-passing. If that consequent-side reading surprises you, good — it’s the reading that makes modus tollens work, a few pages from now.</p>
+<p>English has two connective phrases that trip everyone, and both are just necessity and sufficiency in disguise:</p>
+<p><strong>“Only if” marks a necessary condition.</strong> “You’ll pass <em>only if</em> you study” does <em>not</em> promise that studying gets you a pass. It says studying is a have-to-have: no studying, no passing — equivalently, <em>if you passed, then you studied</em>. Compare “you’ll pass <em>if</em> you study” (sufficiency, a promise) with “you’ll pass <em>only if</em> you study” (necessity, a warning). Same three words, reversed claim. Fine print is written by people who know the difference; read it like they do.</p>
+<p><strong>“Unless” means “if not.”</strong> “The game is on unless it rains” = “if it doesn’t rain, the game is on.” When you hit an <em>unless</em> sentence, rewrite it as <em>if not</em> and proceed as usual.</p>
+<p>And “if and only if”? That’s the <strong>biconditional</strong>: both directions at once, a conditional and its reverse bolted together. “A candidate becomes president if and only if they win a majority of the electoral college.” Notice how much stronger that is than the plain conditional “if a candidate wins a majority of the <em>popular</em> vote, then they become president” — the biconditional is falsified from either direction, the conditional only from one. (One of those two sentences about presidents is false. Recent history will help you decide which.)</p>
+</section>
+<section id="now-the-symbols" class="level2">
+<h2 class="anchored" data-anchor-id="now-the-symbols">Now the symbols</h2>
+<p>Words have carried us this far, and words will stay primary in this book. But five connectives do so much repeat work that logicians long ago gave them shorthand, and from this chapter on you’re allowed to use it. Whole sentences get capital letters — A, B, C — and the connectives get these symbols:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Connective</th>
+<th>In English</th>
+<th style="text-align: center;">Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>negation</td>
+<td>not</td>
+<td style="text-align: center;">¬</td>
+<td>¬A — “it’s not the case that A”</td>
+</tr>
+<tr class="even">
+<td>conjunction</td>
+<td>and</td>
+<td style="text-align: center;">∧</td>
+<td>A ∧ B — “A and B”</td>
+</tr>
+<tr class="odd">
+<td>disjunction</td>
+<td>or</td>
+<td style="text-align: center;">∨</td>
+<td>A ∨ B — “A or B (or both)”</td>
+</tr>
+<tr class="even">
+<td>conditional</td>
+<td>if…then</td>
+<td style="text-align: center;">→</td>
+<td>A → B — “if A, then B”</td>
+</tr>
+<tr class="odd">
+<td>biconditional</td>
+<td>if and only if</td>
+<td style="text-align: center;">↔︎</td>
+<td>A ↔︎ B — “A if and only if B”</td>
+</tr>
+</tbody>
+</table>
+<p>Why bother? The same reason as the MU game: the simplest possible form that doesn’t damage the argument’s structure. Short declarative sentences plus a handful of connectives capture a remarkable share of the relationships claims can stand in, and each connective has clean, checkable truth conditions. KISS — keep it simple, silly.</p>
+<p>Three fine-print notes, each of which will matter later.</p>
+<p><em>“Or” comes in two strengths.</em> Inclusive <em>or</em> means “at least one, possibly both”; exclusive <em>or</em> means “exactly one.” The symbol ∨ is inclusive by convention. Usually context disambiguates — “soup or salad” is exclusive by restaurant custom — but notice the special disjunction “A or not-A,” which is true no matter what and therefore costs nothing to assert. Hold that thought; it’s the difference between an airtight dilemma and a cheap one, in the next section.</p>
+<p><em>“And” is quietly doing extra jobs.</em> “John went home and Susan went home” — fine, ∧ captures it. “Taylor chopped the onions and Michaela put them in the pan” — the ∧ captures the two facts but drops the <em>sequence</em> you heard in the sentence. The symbols highlight truth-functional structure by obscuring nuances of order, tone, and implication — the same trade as always, and you should know you’re making it.</p>
+<p><em>Every if…then is an either-or in disguise.</em> “If you’re not with us, then you’re against us” says exactly what “either you’re with us or you’re against us” says: check that they fail in the same circumstance (you’re neither). In symbols, A → B carries the same information as ¬A ∨ B. This is the machinery under the <strong>false dichotomy</strong> you met in <a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a>: every either-or quietly asserts a conditional, and every false dichotomy hides a false conditional. To break “either you support the police or you don’t care about safety,” tell the counter-story that breaks its hidden conditional — the critic who wants better policing <em>because</em> they care about safety. Third options are counterexamples wearing street clothes.</p>
+</section>
+<section id="the-six-patterns" class="level2">
+<h2 class="anchored" data-anchor-id="the-six-patterns">The six patterns</h2>
+<p>There are infinitely many valid argument forms. Six of them do so much of the work of actual reasoning that this book treats them as the canon; learn these and you’ll recognize the skeleton of most tight arguments you meet. Here’s the full table — the examples are deliberately about produce, so nothing distracts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Modus ponens</strong></td>
+<td>If A, then B. A. ∴ B.</td>
+<td>If a tomato is a fruit, then it has seeds. A tomato is a fruit. ∴ It has seeds.</td>
+</tr>
+<tr class="even">
+<td><strong>Modus tollens</strong></td>
+<td>If A, then B. Not B. ∴ Not A.</td>
+<td>If broccoli is a fruit, then it has seeds. Broccoli does not have seeds. ∴ Broccoli is not a fruit.</td>
+</tr>
+<tr class="odd">
+<td><strong>Reductio ad absurdum</strong></td>
+<td>Assume A. From A, derive B. But not B. ∴ Not A.</td>
+<td>Assume broccoli is a fruit. Then it will have seeds. But it doesn’t have seeds. ∴ Broccoli is not a fruit.</td>
+</tr>
+<tr class="even">
+<td><strong>Hypothetical syllogism</strong></td>
+<td>If A, then B. If B, then C. ∴ If A, then C.</td>
+<td>If broccoli is a vegetable, then it is good for me. If broccoli is good for me, I should probably eat it. ∴ If broccoli is a vegetable, I should probably eat it.</td>
+</tr>
+<tr class="odd">
+<td><strong>Disjunctive syllogism</strong></td>
+<td>A or B. Not B. ∴ A.</td>
+<td>Broccoli is either a fruit or a vegetable. It is not a fruit. ∴ It’s a vegetable.</td>
+</tr>
+<tr class="even">
+<td><strong>Dilemma</strong></td>
+<td>A or B. If A, then C. If B, then D. ∴ C or D.</td>
+<td>I can eat a tomato or I can eat broccoli. If I eat a tomato, I eat something red. If I eat broccoli, I eat something green. ∴ I eat something red or something green.</td>
+</tr>
+</tbody>
+</table>
+<p>Produce is for learning the shapes. Now watch each pattern do real work.</p>
+<p><strong>Modus ponens</strong> (MP) — “the way of affirming” — is the detacher: it takes a conditional and its antecedent and hands you the consequent, free and clear. You’ve already met it wearing its street name, <em>Y because X</em>:</p>
+<div class="line-block">P1. If the cost of living rises while wages stay flat, then middle-class families will struggle.<br>
+P2. The cost of living has risen while wages have stayed flat.<br>
+C. ∴ Middle-class families will struggle.</div>
+<p>Valid on its face. All the argument’s vulnerability is now concentrated in the premises — especially P1, the working theory. That concentration is the pattern’s gift: it tells everyone where to dig.</p>
+<p><strong>Modus tollens</strong> (MT) — “the way of denying” — runs the conditional backwards: if the consequent failed, the antecedent can’t have held. It’s the refuter’s favorite tool, and philosophy swings it constantly. Here’s a famous swing. Suppose someone claims pleasure is the highest good. Robert Nozick asked: imagine an Experience Machine that can give you any pleasurable experience you like, indefinitely, on demand [VERIFY]. If pleasure really were the highest good, then the best possible life would be a life plugged into the machine. But a life in the machine — out of touch with reality, doing nothing, meeting no one — is <em>not</em> the best possible life. So:</p>
+<div class="line-block">P1. If pleasure is the highest good, then the best life is a life in the Experience Machine.<br>
+P2. A life in the Experience Machine is not the best life.<br>
+C. ∴ Pleasure is not the highest good.</div>
+<p>Notice where the fight goes: a defender of pleasure must attack P2 (bite the bullet: machine life is great, actually) or P1 (deny the machine delivers what “highest good” demands). The pattern is untouchable; the premises are the battlefield. Always.</p>
+<p><strong>Reductio ad absurdum</strong> (RAA) — “reduction to absurdity” — is hospitality with intent: invite the premise you oppose <em>in</em>, let it wreck the place, then point at the wreckage. Formally: assume A, show that A leads to something unacceptable, conclude not-A. James Rachels ran a famous reductio against the traditional line that “passive” euthanasia (withholding treatment) is morally acceptable where “active” euthanasia is not [VERIFY]:</p>
+<div class="line-block">P1. Assume the traditional distinction is right: withholding treatment is acceptable; active means are not.<br>
+P2. Then in terminal cases a physician must prefer the slower course: withholding treatment while the patient declines.<br>
+P3. The slower course can mean more suffering for the patient, not less.<br>
+P4. But the entire humanitarian point of the practice is to lessen suffering — a practice required to <em>increase</em> suffering, in its name, is absurd.<br>
+C. ∴ The traditional distinction is wrong.</div>
+<p>You can feel how RAA and MT are cousins: both end by rejecting a claim because of what it leads to. (Older textbooks sometimes route arguments like this through a technique called conditional proof; everything it does, RAA and MT do for us here.)</p>
+<p><strong>Hypothetical syllogism</strong> (HS) is the chain-builder: conditionals compose. If A guarantees B and B guarantees C, then A guarantees C — and note carefully that its conclusion is <em>itself a conditional</em>. Nothing has been detached; no one has asserted A. Rachels again, setting up the argument above from higher ground:</p>
+<div class="line-block">P1. If the traditional distinction is right, then active euthanasia is always morally worse than passive.<br>
+P2. If active is always morally worse than passive, then killing is always morally worse than letting die.<br>
+C1. ∴ If the traditional distinction is right, then killing is always morally worse than letting die. (HS)</div>
+<p>And now watch two patterns <em>nest</em> — because Rachels has a counterexample to that consequent. Imagine two cases, identical in motive and outcome: in one, a man drowns his young nephew for the inheritance; in the other, the same man stands ready to drown him, watches him slip, hit his head, and go under, and simply lets it happen. Is the second man morally better off than the first? No:</p>
+<div class="line-block">P3. Killing is not always morally worse than letting die.<br>
+C. ∴ The traditional distinction is not right. (MT on C1 and P3)</div>
+<p>An HS builds the chain; an MT snaps it. Most extended arguments you’ll reconstruct are exactly this: patterns feeding patterns.</p>
+<p><strong>Disjunctive syllogism</strong> (DS) is elimination: an either-or plus a ruling-out. Your car won’t start; either the battery is dead or the electrical system is shot; the lights and radio work fine, so the battery isn’t dead; the money goes to the electrical system. Every diagnostic process — mechanics, medicine, debugging — is DS run in a loop. Its weak point is never the elimination step; it’s the disjunction. <em>Either the battery or the electrical system</em> — or the fuel pump? DS is only as good as the completeness of its either-or, which is why the false-dichotomy machinery from the last section matters so much.</p>
+<p><strong>Dilemma</strong> is the pincer: whichever branch you take, you arrive somewhere the arguer wanted you. The classic specimen is one of philosophy’s oldest worries, and it deserves full dress:</p>
+<div class="line-block">P1. Either your actions are determined, or they are not.<br>
+P2. If your actions are determined, then you have no say over what you do — and without a say, you can’t be responsible.<br>
+P3. If your actions are not determined, then what you do is a matter of chance — and no one is responsible for chance.<br>
+C. ∴ Either way, you are not responsible for your actions.</div>
+<p>Feel the squeeze. And notice the source of its power: P1 has the form <em>A or not-A</em> — the free, unbreakable kind of disjunction. There’s no third branch to slip between. So anyone who wants out (and most of us do) must blunt a horn: deny P2 (the compatibilist’s move — determination isn’t the same as having no say) or deny P3 (chance isn’t the only alternative to determination). A dilemma with a tautologous disjunction concentrates the entire fight into its two conditionals. A dilemma <em>without</em> one — “either you’re with us or against us, and if you’re against us…” — invites the cheaper and more satisfying escape: reject the either-or itself.</p>
+</section>
+<section id="two-counterfeits" class="level2">
+<h2 class="anchored" data-anchor-id="two-counterfeits">Two counterfeits</h2>
+<p>For each of the two great conditional patterns there’s a counterfeit that looks almost identical and is worthless. Set them side by side:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Move</th>
+<th>Given “If A, then B”…</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>affirm the antecedent (A, ∴ B)</td>
+<td>modus ponens</td>
+<td>valid</td>
+</tr>
+<tr class="even">
+<td>deny the consequent (not-B, ∴ not-A)</td>
+<td>modus tollens</td>
+<td>valid</td>
+</tr>
+<tr class="odd">
+<td><strong>affirm the consequent</strong> (B, ∴ A)</td>
+<td>—</td>
+<td><strong>invalid</strong></td>
+</tr>
+<tr class="even">
+<td><strong>deny the antecedent</strong> (not-A, ∴ not-B)</td>
+<td>—</td>
+<td><strong>invalid</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Affirming the consequent</strong> runs the conditional the wrong way: <em>if A then B; B; therefore A</em>. “If an organism is a dog, then it’s a mammal. Rufus is a mammal. So Rufus is a dog.” Rufus is my cat. The conditional promises that A brings B along; it says nothing about B bringing A along — mammals outrun dogs, effects outrun their causes, symptoms outrun any one disease. That last phrasing shows why this counterfeit is everywhere: <em>if my theory is true, we’ll see this data; we see this data; therefore my theory is true</em> is affirming the consequent with a lab coat on. (What evidence <em>can</em> do for a theory is the business of <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a> and <a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a> — and it isn’t validity.)</p>
+<p><strong>Denying the antecedent</strong> makes the mirror-image mistake: <em>if A then B; not-A; therefore not-B</em>. “If I have free will, then I can choose my actions. Suppose I don’t have free will. Then I can’t choose my actions.” Tempting — and invalid: the conditional never said free will was the <em>only</em> route to choosing. Sufficient conditions aren’t necessary ones; that’s the whole point of keeping the two ideas apart.</p>
+<p>How do you <em>prove</em> a counterfeit is counterfeit? With the tool you’ve been using informally all chapter, now given its name: the <strong>counterexample method</strong> — to show a form invalid, build a parallel argument with exactly the same form whose premises are obviously true and whose conclusion is obviously false. The Rufus argument <em>is</em> the counterexample to affirming the consequent: same form, true premises, false conclusion — so the form doesn’t preserve truth, so no argument leaning on that form alone is valid, including the polished one your interlocutor just gave you. This is the politest devastating move in reasoning: you never even deny their premises. You hand them their own argument about your cat.</p>
+</section>
+<section id="truth-tables-briefly" class="level2">
+<h2 class="anchored" data-anchor-id="truth-tables-briefly">Truth tables, briefly</h2>
+<p>We’ve been saying “impossible” all chapter. For arguments built from the five connectives, <em>impossible</em> can be checked by brute force, and the bookkeeping device is the <strong>truth table</strong> — a grid listing every possible assignment of true and false to an argument’s basic sentences. Each connective is defined by its column:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">¬A</th>
+<th style="text-align: center;">A ∧ B</th>
+<th style="text-align: center;">A ∨ B</th>
+<th style="text-align: center;">A → B</th>
+<th style="text-align: center;">A ↔︎ B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+</tr>
+</tbody>
+</table>
+<p>Most of this table just codifies what you already believe: a conjunction is true only when both halves are; an (inclusive) disjunction fails only when both halves do; negation flips. The conditional’s column says A → B is false in exactly one place — A true, B false — which is precisely the “counter-story” standard from earlier: a conditional survives everything except a true antecedent with a false consequent. (Why trust that these columns capture how truth really flows? Honestly, that’s a deep question — the short answer is that these are our most stable, hardest-tested hunches about <em>and</em>, <em>or</em>, and <em>not</em>, written down. It keeps some of us up at night.)</p>
+<p>Now the payoff. <strong>An argument form is valid just in case its table has no row where all premises are true and the conclusion is false.</strong> Check modus tollens — premises A → B and ¬B, conclusion ¬A:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">A → B</th>
+<th style="text-align: center;">¬B</th>
+<th style="text-align: center;">¬A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><strong>F</strong></td>
+<td style="text-align: center;"><strong>F</strong></td>
+<td style="text-align: center;"><strong>T</strong></td>
+<td style="text-align: center;"><strong>T</strong></td>
+<td style="text-align: center;"><strong>T</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Only one row makes both premises true — the last — and there the conclusion is true too. No bad row anywhere: valid, certified by exhaustion. Now put affirming the consequent on the bench — premises A → B and B, conclusion A:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">A → B</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">A</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">T</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>F</strong></td>
+<td style="text-align: center;"><strong>T</strong></td>
+<td style="text-align: center;"><strong>T</strong></td>
+<td style="text-align: center;"><strong>T</strong></td>
+<td style="text-align: center;"><strong>F</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+</tbody>
+</table>
+<p>Row three: both premises true, conclusion false. One bad row is a conviction — the form is invalid, and the table even tells you what the counterexample must look like (a case where B holds without A: a mammal that isn’t a dog). Quick practice: <em>A ∧ B, therefore A</em> — valid or not? And <em>A ∨ B, therefore A</em>? The first is valid; the second isn’t, and a two-line table shows each. That’s as deep as this book needs truth tables to go; if the machinery pleases you, Wilson’s <em>Guide to Good Reasoning</em> chapter 10 has a full workout, along with a family of small valid forms (simplification, conjunction, double negation) we won’t be needing by name.</p>
+</section>
+<section id="consistency-tautology-and-the-securest-premises" class="level2">
+<h2 class="anchored" data-anchor-id="consistency-tautology-and-the-securest-premises">Consistency, tautology, and the securest premises</h2>
+<p>Three more concepts, and they’re the price of admission for reasoning together at all.</p>
+<p>Two claims are <strong>inconsistent</strong> when they cannot both be true — in the same sense, at the same time. Anything else is <strong>consistent</strong>. Read that definition again, because it’s a much lower bar than it sounds: claims that sit awkwardly together, that you’d be embarrassed to assert in one breath, are still consistent so long as <em>some</em> coherent story makes both true. That’s exactly why an accusation of inconsistency is such a serious charge — it doesn’t say your views are improbable or ugly; it says there is <em>no possible world</em> where you’re right. It’s also why the accusation deserves checking before you make it. Take a pair of complaints that get aimed at immigrants, sometimes by the same speaker: <em>they’re lazy</em> and <em>they’re taking our jobs</em>. Inconsistent? Run the definition: could both be true in the same sense at the same time? About the very same people, in the same respect — hard to see how; laziness and job-winning industriousness pull opposite ways. But about a large, varied group, or about the same people in different respects — the tension loosens. What the pairing really reveals isn’t a contradiction; it’s that the speaker’s complaints are being drawn from a grievance rather than from a description of anyone in particular. The consistency test didn’t just acquit or convict — it <em>diagnosed</em>. (The exercises hand you a juicier case, involving a senator and two election years.)</p>
+<p>A <strong>tautology</strong> is a sentence that cannot be false — true on every row of its table, like <em>A ∨ ¬A</em>. A <strong>self-contradiction</strong> is a sentence that cannot be true, like <em>A ∧ ¬A</em>. Tautologies are free to assert and correspondingly uninformative: “either it’ll rain tomorrow or it won’t” costs nothing and forecasts nothing. But <em>free</em> has its uses — you saw one in the determinism dilemma, whose either-or was a tautology and therefore unassailable.</p>
+<p>Nearby live two principles logic classically takes as ground rules. <strong>Bivalence</strong> says every proposition has exactly one of two truth-values: true or false. <strong>Excluded middle</strong> says every sentence of the form <em>A or not-A</em> is true. They sound identical; they aren’t quite (one is about <em>values</em> a sentence can have, the other about which <em>sentences</em> are true — if you ever develop philosophical worries about negation, the two come apart). For us the pair earns its keep as a probe: hold a sentence up to bivalence and see what happens. “5 + 7 = 12” — true, no drama; the concepts are exact. “Today is a beautiful day” — true or false? You reach for “well, it depends what you mean by <em>beautiful</em>,” and that reach is the discovery: the sentence’s key concept needs precisifying before truth even applies. When bivalence feels wrong, you’ve usually found vagueness — which sends you back to the tools of <a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a>, not forward into exotic logic.</p>
+<p>One more idea from this neighborhood, planted here on purpose. Every argument has to start somewhere: premises it doesn’t defend. The old name for the securest of these is <strong>axioms</strong> — premises so basic that no one in the conversation asks for their support; consistency is the admission fee, and genuine axioms are the securest premises in the building. Fine — but notice the quiet assumption: <em>whose</em> securest premises? What happens when two sincere reasoners hit bedrock in different places — when what’s axiomatic for you isn’t even plausible to me? No pattern in this chapter can referee that, because patterns start <em>after</em> the premises. Hold the question; it’s the door Part VI walks through (<a href="13-reasoning-together.html" class="quarto-xref"><span>Reasoning together</span></a>).</p>
+</section>
+<section id="arguments-about-groups" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-about-groups">Arguments about groups</h2>
+<p>The opening argument of this chapter wasn’t built from if…thens at all — it was built from <em>All</em>. That’s the other classical branch of deduction: <strong>categorical logic</strong>, the logic of groups and their members. It’s worth a short visit, both because it’s the oldest formal logic we have and because an enormous amount of everyday rhetoric is categorical claims traveling in disguise.</p>
+<p>Four sentence shapes do all the work — the tradition labels them A, E, I, O:</p>
+<ul>
+<li><strong>A: All P are Q.</strong> Nothing in P falls outside Q.</li>
+<li><strong>E: No P are Q.</strong> The groups don’t overlap at all.</li>
+<li><strong>I: Some P are Q.</strong> At least one thing is in both.</li>
+<li><strong>O: Some P are not Q.</strong> At least one thing is in P but outside Q.</li>
+</ul>
+<p>The classic way to test arguments made of these is the <strong>Venn diagram</strong>: draw an overlapping circle per group, then record each premise — <em>shading</em> a region means “certified empty,” an <em>X</em> means “certified occupied.” Method: diagram the universal (All/No) premises first by shading; then place any <em>some</em>-premise X, and if the X could land on either side of a line, put it <em>on</em> the line to record the ambiguity. Then — this is the whole test — look at the finished diagram and ask: <strong>is the conclusion already drawn?</strong> If diagramming the premises automatically diagrammed the conclusion, the argument is valid. If not, not. (This book describes the method in words; draw along on paper, where it takes ten seconds and actually makes sense.)</p>
+<p>Run the opener through it. <em>All I are L</em> (shade the part of the immigrants-circle outside law-breakers); <em>all L are S</em> (shade the part of law-breakers outside separated-from-kids). Now look: everything left of the immigrants-circle sits inside separated-from-kids. The conclusion <em>All I are S</em> is already drawn — valid, as promised. And, as promised, validity was never the issue: the diagram is a machine for the <em>follows-from</em> question, and the premises still have to face the world. The picture is the same highlight-and-obscure trade as ever: circles show group structure with total clarity by obscuring every fact about <em>which</em> individuals, <em>why</em>, and <em>at what cost</em>.</p>
+<p>Everyday speech is full of A-sentences that never say “all.” “When you get older, you’ll get more conservative” — that’s <em>all people who age become more conservative</em>, and stated baldly it’s ready for its counterexample (you likely know a radical grandparent). “Politicians are liars” — <em>all</em> of them? Then one honest politician refutes it, and the arguer will retreat to “well, <em>most</em>” — at which point they’ve left this chapter’s jurisdiction for induction’s, where <em>most</em>-claims live (Part IV). Forcing the retreat is progress: you’ve discovered together what kind of evidence the claim actually owes.</p>
+<p>Two fallacies make their home in this neighborhood by treating groups and members as interchangeable. <strong>Composition</strong> argues that what’s true of the parts must be true of the whole: every player on the roster is excellent, so the team is excellent (tell that to any coach). <strong>Division</strong> runs the other way, from whole to parts: the university is a hundred and forty years old, so its professors are getting on a bit. What makes these interesting rather than silly is that the inference <em>sometimes</em> holds: every part of the fence is wooden, and the fence is indeed wooden; every part is lightweight, yet the whole may be anything but. Whether a property transmits between part and whole depends on the property — and no formal rule decides it. Note that carefully: it’s a place where the content you abstracted away comes roaring back, right inside deduction’s own territory.</p>
+</section>
+<section id="the-masked-man" class="level2">
+<h2 class="anchored" data-anchor-id="the-masked-man">The masked man</h2>
+<p>Here’s one more piece of deductive machinery, and the strange little fallacy that shadows it. <strong>Leibniz’s law</strong> says that identical things share all their properties: if x just <em>is</em> y — one thing, two names — then anything true of x is true of y. Detectives run it in reverse every day: the culprit was left-handed; Smith is right-handed; so Smith isn’t the culprit. Any genuine property the two don’t share proves they’re two.</p>
+<p>The catch is the word <em>genuine</em>. Compare the detective’s argument with this one:</p>
+<div class="line-block">P1. I think Peter Parker is a jerk.<br>
+P2. Spider-Man is Peter Parker.<br>
+C. ∴ I think Spider-Man is a jerk.</div>
+<p>Invalid — and you can feel it. I may idolize Spider-Man while finding Parker insufferable, because I don’t <em>know</em> they’re one person. What went wrong? “Being thought a jerk by me” isn’t a property of the man in the way left-handedness is. It’s a fact about <em>my take</em> on him — and my take depends on how he’s presented to me, mask on or mask off. Call the distinction <strong>subjective versus objective properties</strong>: objective properties belong to the thing itself; subjective ones live in how someone thinks, perceives, wants, or believes <em>with respect to</em> the thing. Leibniz’s law runs on objective properties only. The <strong>masked man fallacy</strong> is what happens when it’s run on subjective ones — the name comes from the stock example of a witness who reasons: <em>I don’t know who the masked man is; I do know who my brother is; therefore the masked man isn’t my brother.</em></p>
+<p>Once you have the pattern, small absurdities become easy to diagnose — <em>I want that ice cream; that ice cream is made of cardboard; therefore I want something made of cardboard</em> — wait, no: what I <em>want</em> was shaped by how the thing appeared, not by its cardboard essence. But the payoff isn’t the party tricks. It’s arguments like this one, which a presidential surrogate actually gestured at in defending the claim that there are no objective facts:</p>
+<div class="line-block">P1. Everyone has an interpretation of the facts.<br>
+P2. If everyone has an interpretation of the facts, then there are no interpretation-free facts.<br>
+C. ∴ There are no interpretation-free facts.</div>
+<p>Look closely before you object: as a piece of machinery, this is modus ponens — <em>valid</em>. So the trouble, as always with valid arguments, must be in a premise, and it’s P2. From the true observation that all of us relate to facts through interpretations (a fact about <em>our access</em> — subjective side), P2 slides to a conclusion about the facts themselves (objective side): that there’s nothing there beneath the interpretations. That slide is the masked man’s, scaled up from comic books to epistemology. Same family: “widespread belief that the election was fraudulent means it was fraudulent” — belief is a property of the believers; fraud would be a property of the election. Keep the ledger straight, and a whole genre of argument comes apart in your hands. (Whether <em>any</em> interpretation-free description is available — and what to say to the sophisticated relativist — is a fight we pick properly in Part V, in <a href="12-analogies-metaphors.html" class="quarto-xref"><span>Analogies and metaphors</span></a>.)</p>
+</section>
+<section id="thought-experiments-and-their-kin" class="level2">
+<h2 class="anchored" data-anchor-id="thought-experiments-and-their-kin">Thought experiments and their kin</h2>
+<p>Philosophy’s most famous arguments often arrive inside little stories — trolleys, replicas, machines that feed you experiences.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Since you now own the deductive patterns, it’s worth thirty seconds on how such stories plug into them, because three different devices get lumped together.</p>
+<p>An <strong>intuition pump</strong> is a story that aids comprehension without carrying an argument — Heraclitus’s river you can’t step in twice (a pump for the idea that things are always changing), the mind pictured as a computer. Useful, vivid, and argumentatively inert: never mistake feeling illuminated for having been given a reason. A <strong>thought experiment</strong> is a story built to <em>test a claim</em> by varying one thing and consulting our verdicts — imagine a molecule-for-molecule replica of a saint: would the replica be equally virtuous? A <strong>useful fiction</strong> is a story argued for once and then reused as a standing tool — Hobbes’s social contract is the classic.</p>
+<p>When a thought experiment does argumentative work, it almost always feeds one premise into a pattern you now know. Suppose explorers find creatures on another planet that look and act exactly like mice — but dissection reveals metal and circuitry. Verdict: not really mice. That verdict becomes the <em>not-B</em> of a modus tollens:</p>
+<div class="line-block">P1. If being a mouse depended only on surface features, then the machine-mice would be mice.<br>
+P2. The machine-mice are not mice.<br>
+C. ∴ Being a mouse doesn’t depend only on surface features.</div>
+<p>The Experience Machine fed an MT; Rachels’s drowning cases fed one too; his terminal-patient case fed a reductio. The general harness is <em>if the thought experiment’s verdict holds, then the lesson follows; the verdict holds; therefore the lesson</em> — which means the real questions are always the same two: is the verdict trustworthy, and does the conditional connecting verdict to lesson actually hold? Ask them explicitly. And keep an eye out for the harness’s impostor — “if your life is like a baguette, then it consists of time-slices; your life <em>is</em> like a baguette; therefore…” — where the conditional’s support is an analogy doing all the work. Deduction supplied the frame there, but something else entirely is paying the bills; whether it can afford them is the business of <a href="12-analogies-metaphors.html" class="quarto-xref"><span>Analogies and metaphors</span></a>, in Part V.</p>
+</section>
+<section id="the-chain-and-its-weakest-link" class="level2">
+<h2 class="anchored" data-anchor-id="the-chain-and-its-weakest-link">The chain and its weakest link</h2>
+<p>Time to name what kind of thinking this chapter has been. Back in <a href="02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a> you met Charles Peirce’s image: reasoning as a <em>chain</em> — one line of inference, each link depending on the last — versus reasoning as a <em>cable</em>, many slender strands twisted together. Deduction is chain reasoning in its purest form. Every argument in this chapter is a chain: MP, MT, the nested Rachels reconstruction, the dilemma — one line, link by link, each step guaranteed by the last.</p>
+<p>Now you can see precisely what Peirce’s image gets right, in both directions. The chain’s strength is total transparency: every link is visible, every link is checkable, and validity means the links themselves cannot fail — so the entire dispute is <em>localized in the premises</em>, where everyone can see it. That’s why philosophers prize deductive form: not because it wins arguments but because it tells both sides exactly where the argument can be lost. And the chain’s shadow is exactly what Peirce said it was: it is no stronger than its weakest link. One false premise and the conclusion isn’t merely weakened — it’s orphaned. The family-separation argument at the top of this chapter is the specimen to keep: a chain forged perfectly out of at least one bad link, gleaming and worthless.</p>
+<p>Check your style profile from <a href="02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a>. If you scored as a chain thinker, this chapter has been home cooking — and your danger is now on record: the tightness of a chain feels like truth, and it isn’t; valid is not sound. If you scored cable, you’ve probably spent this chapter feeling handcuffed — one line of reasoning at a time, no converging strands allowed. Good news: your architecture gets a whole part of the book to itself, Part IV (<a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>). Deduction’s chain and induction’s cable aren’t rivals; they’re the two architectures of support, and the educated move is knowing which one a claim calls for.</p>
+</section>
+<section id="a-caution-about-is-and-ought" class="level2">
+<h2 class="anchored" data-anchor-id="a-caution-about-is-and-ought">A caution about is and ought</h2>
+<p>One boundary marker before we close, planted by David Hume. Deduction never creates content; it only makes explicit what the premises already contain — that’s the whole secret of its certainty. It follows that you cannot validly derive an <em>ought</em> from premises that contain only <em>is</em>: no stack of purely descriptive facts, however tall, forces a normative conclusion by pattern alone. This is the <strong>is–ought gap</strong>. It doesn’t mean facts are irrelevant to ethics — most moral arguments need facts desperately. It means a valid argument for an <em>ought</em>-conclusion must have an <em>ought</em>-premise somewhere in it, stated or smuggled. (“Murder is wrong” gets no support from generalizations about what people do, either — the traffic is blocked in both directions.) The practical rule: when an argument lands on <em>should</em>, hunt for the normative premise. If you find it, evaluate it — <a href="10-values.html" class="quarto-xref"><span>Values — what makes things matter</span></a>, in Part III, gives you the vocabulary. If you can’t find it, the argument is running contraband.</p>
+</section>
+<section id="most-arguments-arent-chains" class="level2">
+<h2 class="anchored" data-anchor-id="most-arguments-arent-chains">Most arguments aren’t chains</h2>
+<p>Here’s the honest exit from this chapter. Deduction is superb at <em>framing</em> arguments: it identifies the moving pieces, forces every premise into the open, and localizes the fight. Sometimes that framing is trivial; sometimes it’s the hardest and most clarifying work you’ll do. But now ask what your premises themselves rest on — and watch the chains run out.</p>
+<p>Take any claim you actually argued about this week — “Medicare for All would wreck the economy,” “the U.S. should admit fewer immigrants,” “my roommate is trustworthy.” Frame it deductively and the frame holds; then look at what the conditional premise needs. Evidence about economies. Samples of experience. Testimony. Track records. Best explanations of messy data. None of that comes with validity attached: the support runs from evidence to conclusion in a way that makes the conclusion <em>probable</em>, not guaranteed. Those are <strong>inductive arguments</strong>, and they play by different rules — they’re evaluated as <em>strong</em> or <em>weak</em>, never valid or invalid, and a strong one can take true premises and still, sometimes, deliver a false conclusion. That’s not a defect. It’s the entrance fee for saying anything about the parts of the world you haven’t already checked.</p>
+<p>So the skills change shape at this border, in two steps. The first step is about belief itself. This whole chapter has treated belief as all-or-nothing: you accept a premise or you don’t. But most of what you believe, you believe to some <em>degree</em> — fairly sure your roommate is trustworthy, doubtful the economy will crash, about even on rain for Saturday. Degrees of belief have fit requirements of their own, as strict in their way as consistency, and the rules that state them are the rules of probability. That’s the next chapter, <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a>, and it finishes Part II’s toolkit.</p>
+<p>The second step is the cable — many strands, no single one decisive, strong precisely because they’re twisted together. That’s induction, and it waits for Part IV. In this chapter the question was <em>what follows?</em> In the next it’s <em>how confident should these beliefs be, given one another?</em> And in Part IV it becomes <em>what kind of evidence does this claim need, and how much is enough?</em></p>
+<p>Notice, too, what the chain itself can never tell you. A valid argument whose conclusion you reject shows that something has to give, never which thing — one person’s modus ponens is another’s modus tollens. Choosing is a matter of which premises your reasons actually support, and that’s substantive rationality, Part III’s business. Before you turn the page, run the exercise this chapter has earned: take one belief you care about, frame it as a chain, find the weakest link — and then notice that everything you’d naturally say in that link’s defense is not deduction. That remainder is where the rest of the book is going.</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>Matthew J. Van Cleave, <em>Introduction to Logic and Critical Thinking</em> (open access) — the source of this book’s validity/soundness vocabulary.</li>
+<li>David Carl Wilson, <em>A Guide to Good Reasoning: Cultivating Intellectual Virtues</em>, ch.&nbsp;10 (open access) — truth tables, the counterexample method, and composition/division, at greater depth.</li>
+<li>Douglas Hofstadter, <em>Gödel, Escher, Bach</em> (1979) — the MU puzzle. [VERIFY]</li>
+<li>Bertrand Russell, “On Denoting” (1905) — the king-who-isn’t puzzle. [VERIFY]</li>
+<li>Charles S. Peirce, “Some Consequences of Four Incapacities” (1868), in <em>The Essential Peirce</em>, vol.&nbsp;1 — the chain and cable.</li>
+<li>Robert Nozick, <em>Anarchy, State, and Utopia</em> (1974) — the Experience Machine. [VERIFY]</li>
+<li>James Rachels, “Active and Passive Euthanasia” (1975) — the euthanasia arguments reconstructed above. [VERIFY]</li>
+<li>David Hume, <em>A Treatise of Human Nature</em> (1739–40) — the is–ought gap. [VERIFY]</li>
+<li>Thomas Hobbes, <em>Leviathan</em> (1651) — the social contract as a useful fiction. [VERIFY]</li>
+<li>Stephen Law, <em>The Philosophy Gym</em>, pp.&nbsp;36–44 — the time-travel arguments used in the exercises. [VERIFY]</li>
+<li>Barnaby Roper, “The Interview” (short film): <a href="https://www.youtube.com/watch?v=Oc-lKTEkihc" class="uri">https://www.youtube.com/watch?v=Oc-lKTEkihc</a>; a trolley problem introduction: <a href="https://www.youtube.com/watch?v=bOpf6KcWYyw" class="uri">https://www.youtube.com/watch?v=bOpf6KcWYyw</a>.</li>
+</ul>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>The MU puzzle is Hofstadter’s — see the sources. Try it with actual pencil and paper; reading about it does nothing.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In class we practice this on short films — watch, then complete “if the protagonist is telling the truth, then…” and defend the connection using only what the film gives you. A good source is the Short of the Week channel; Barnaby Roper’s “The Interview” works especially well: <a href="https://www.youtube.com/watch?v=Oc-lKTEkihc" class="uri">https://www.youtube.com/watch?v=Oc-lKTEkihc</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>For the trolley problem, a good short introduction: <a href="https://www.youtube.com/watch?v=bOpf6KcWYyw" class="uri">https://www.youtube.com/watch?v=bOpf6KcWYyw</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cslassiter\.github\.io\/reasoning-textbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../exercises/05-two-rationalities-exercises.html" class="pagination-link" aria-label="Exercises: Two kinds of rationality — fitting together and getting it right">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Exercises: Two kinds of rationality — fitting together and getting it right</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../exercises/06-deduction-exercises.html" class="pagination-link" aria-label="Exercises: Deduction — when the story has no choice">
+        <span class="nav-page-text">Exercises: Deduction — when the story has no choice</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Charles Lassiter · Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

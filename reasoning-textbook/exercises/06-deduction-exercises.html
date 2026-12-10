@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exercises: Deduction — when the story has no choice – Reasoning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-probability.html" rel="next">
+<link href="../chapters/06-deduction.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-two-rationalities.html">Part II — Structural rationality: making beliefs fit together</a></li><li class="breadcrumb-item"><a href="../exercises/06-deduction-exercises.html">Exercises: Deduction — when the story has no choice</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Reasoning</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/cslassiter" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding: what reasoning is for</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-understanding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/01-understanding-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-argument-styles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/02-argument-styles-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-argument-basics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/03-argument-basics-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-language-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Saying what you mean — language tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/04-language-tools-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Saying what you mean — language tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Structural rationality: making beliefs fit together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-two-rationalities.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/05-two-rationalities-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-deduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/06-deduction-exercises.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Exercises: Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/07-probability-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Substantive rationality: responding to reasons</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reasons.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/08-reasons-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-narratives.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/09-narratives-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Values — what makes things matter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/10-values-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Values — what makes things matter</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Induction: reasoning under risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-induction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning under risk — induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/11-induction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning under risk — induction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Analogies and metaphors: reasoning by likeness</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-analogies-metaphors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analogies and metaphors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/12-analogies-metaphors-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Analogies and metaphors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Reasoning together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-reasoning-together.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/13-reasoning-together-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Coda</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-coda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Coda: pulling it together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/14-coda-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Coda — pulling it together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fallacies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fallacy index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Symbols and notation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/argument-forms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Argument forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-two-rationalities.html">Part II — Structural rationality: making beliefs fit together</a></li><li class="breadcrumb-item"><a href="../exercises/06-deduction-exercises.html">Exercises: Deduction — when the story has no choice</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Exercises: Deduction — when the story has no choice</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Twelve exercises, easiest first. Tags: <strong>(a)</strong> identification, <strong>(b)</strong> reconstruction, <strong>(c)</strong> evaluation, <strong>(d)</strong> generation, <strong>(e)</strong> style variant. Standard form throughout: numbered premises P1, P2, …, conclusion C with ∴.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The first two are warm-ups; do them cold, before rereading the chapter. If you can clear them without notes, the six patterns are actually yours. Extra credit in spirit (points for Gryffindor) for catching the trap hidden in one of the later exercises before anyone tells you where it is.</p>
+</div>
+</div>
+<p><strong>1. Derive the conclusion (a)</strong> For each set of premises, state the conclusion that follows and name the pattern that licenses it.</p>
+<ol type="i">
+<li>If it rains today, then the soccer game will be canceled. It is raining today.</li>
+<li>If John studied for the exam, he would pass. John did not pass the exam.</li>
+<li>If the economy improves, then unemployment will decrease. If unemployment decreases, then consumer spending will increase.</li>
+<li>Either the battery is dead or the electrical system is malfunctioning. The battery is not dead.</li>
+<li>If we increase taxes, we can fund healthcare. If we cut government spending, we can reduce the deficit. We must either increase taxes or cut government spending.</li>
+</ol>
+<p><strong>2. Valid or not? (a, c)</strong> For each argument, say whether it’s valid. For the invalid ones, name the counterfeit (affirming the consequent or denying the antecedent).</p>
+<ol type="i">
+<li>If the roads are icy, then class starts late. The roads are icy. So class starts late.</li>
+<li>If an organism is a dog, then it’s a mammal. Rufus is a mammal. So Rufus is a dog.</li>
+<li>Either the museum received the grant or the exhibit will be canceled. The museum did not receive the grant. So the exhibit will be canceled.</li>
+<li>If I have free will, then I can choose my actions. I don’t have free will. So I can’t choose my actions.</li>
+<li>If broccoli is a fruit, then it has seeds. Broccoli does not have seeds. So broccoli is not a fruit.</li>
+</ol>
+<p><strong>3. Break the conditional (c, d)</strong> Three parts.</p>
+<ol type="i">
+<li>For each claim, describe what a falsifying case would have to look like (remember: for a biconditional there are two ways in):
+<ul>
+<li>If North Korea is threatening nuclear war, then Americans should be worried.</li>
+<li>If there is evil in the world, then God doesn’t exist.</li>
+<li>You’ll do well if and only if you study.</li>
+<li>Cats are warm-blooded if they’re mammals. (Careful: which clause is the antecedent?)</li>
+</ul></li>
+<li>Classify the connection each of these conditionals posits — logical, causal, temporal, or normative: - If you heat water to 100 °C, it will boil. - If you wait ten minutes, then you’ll see the doctor. - If John is a bachelor, then John is unmarried. - If it’s wrong to lie, then parents shouldn’t tell their kids Santa is real.</li>
+<li>Complete each conditional and sketch the story that gets you from antecedent to consequent, using only what’s latent in or consistent with the antecedent. Then write one “next chapter” of that story that is <em>inconsistent</em> with your antecedent, and say why. - If human actions are determined, then … - If reality is a simulation, then …</li>
+</ol>
+<p><strong>4. Translate and tag (b)</strong> Rewrite each sentence as a plain if…then. Then say which condition is necessary and which is sufficient for which.</p>
+<ol type="i">
+<li>You’ll pass the course only if you take the final.</li>
+<li>The game is on unless it rains.</li>
+<li>You’re either part of the solution or part of the problem.</li>
+<li>A candidate becomes president if and only if they win a majority of the electoral college.</li>
+</ol>
+<p>For (iii), one more step: the chapter said every either-or hides a conditional. State the hidden conditional — then say whether this one deserves the name <em>false dichotomy</em>, and why.</p>
+<p><strong>5. Spot the pattern (a, c)</strong> Name the pattern each argument uses — carefully.</p>
+<ol type="i">
+<li><div class="line-block">P1. If immigrants crossing the border are undocumented, then they are law-breakers.<br>
+P2. If a person is a law-breaker, then they are separated from their kids.<br>
+C. ∴ If immigrants crossing the border are undocumented, then they will be separated from their kids.</div>
+Is the argument valid? What, exactly, does its conclusion assert — and what does it <em>not</em> assert?</li>
+<li>Either we leave now or we’ll miss the train. If we miss the train, we’ll be late for the meeting. If we’re late for the meeting, the client will be disappointed. — Derive the <em>furthest</em> conclusion you can, and name every pattern you used along the way. (Hint from the chapter: an either-or is an if…then in disguise.)</li>
+</ol>
+<p><strong>6. Have-to-have or all-it-takes? (a)</strong> For each condition, say whether it’s being claimed as necessary, sufficient, both, or neither for the thing in question.</p>
+<ol type="i">
+<li>Being soaked in ground coffee beans — for a liquid’s being coffee.</li>
+<li>Being over six feet tall — for admission, under the imaginary Gonzaga height policy.</li>
+<li>Studying — for passing, according to the claim “if you study, you’ll pass.”</li>
+<li>Winning a majority of the electoral college — for becoming president, according to exercise 4(iv).</li>
+<li>Having seeds — for being a fruit, according to “if a tomato is a fruit, then it has seeds.”</li>
+</ol>
+<p><strong>7. Truth table check (c)</strong> Build the truth tables and report the verdict.</p>
+<ol type="i">
+<li>Denying the antecedent: premises A → B and ¬A, conclusion ¬B. Find the row that convicts it, and describe in plain English what that row’s situation looks like for a real example of your choosing.</li>
+<li>Disjunctive syllogism: premises A ∨ B and ¬B, conclusion A. Show there is no bad row.</li>
+</ol>
+<p><strong>8. The slow pill (b, c)</strong> Adapted from a discussion in <em>The Philosophy Gym</em> (pp.&nbsp;36–38). An inventor markets a pill that slows all your bodily processes to a crawl: swallow it, and while a week passes for you, fifty years pass for the world. Rivals sell a <em>machine</em> that does exactly the same thing from the outside — you sit in the pod, your processes slow, the world races on. The machine is advertised as a time machine. Here’s an argument that the advertisement is false: the machine does just what the pill does, only from the outside — both simply slow you down while the world goes on as normal. And the pill is obviously not a time machine. So the machine isn’t one either.</p>
+<ol type="i">
+<li>Put the argument in standard form and name its pattern.</li>
+<li>The support offered for the conditional premise is a claim of <em>parity</em> (the machine does the same thing as the pill). Which of the four kinds of connection is that conditional positing?</li>
+<li>Now evaluate the other premise: <em>why</em> isn’t the pill a time machine? Give the best reason you can — and then say what someone would have to show to defend the machine’s advertising.</li>
+</ol>
+<p><strong>9. No say either way (b)</strong> Put this argument in standard form as a dilemma, showing the disjunction and both conditionals. Then answer the questions.</p>
+<blockquote class="blockquote">
+<p>“No one is ever responsible for their actions. Here’s why. Your actions are either determined by the universe or they aren’t. If they’re determined, then you don’t have any say over what you do — and if you don’t have any say, you can’t be held responsible. But if your actions aren’t determined, then your future is like the spin of a roulette wheel: what you do is a matter of chance. And no one can be held responsible for chance events — they just happen. So whether determinism is true or not, you’re not responsible for your actions.”</p>
+</blockquote>
+<ol type="i">
+<li>Standard form, please. (Each horn compresses a small chain — show the links.)</li>
+<li>Why can’t you escape <em>between</em> the horns of this dilemma?</li>
+<li>Pick one horn and say, in two or three sentences, how a critic might blunt it.</li>
+</ol>
+<p><strong>10. Consistent? (c)</strong> In 2016, explaining why the Senate would not consider Merrick Garland’s Supreme Court nomination, Senator Mitch McConnell said: “The American people should have a voice in the selection of their next Supreme Court justice. Therefore, this vacancy should not be filled until we have a new president” (Feb.&nbsp;13, 2016). Days later, he and Senator Chuck Grassley wrote in a <em>Washington Post</em> op-ed: “Given that we are in the midst of the presidential election process, we believe that the American people should seize the opportunity to weigh in …” (Feb.&nbsp;18, 2016). In September 2020, weeks before a presidential election, he announced that “President Trump’s nominee will receive a vote on the floor of the United States Senate,” citing the fact that “Americans reelected our majority in 2016 and expanded it in 2018 because we pledged to work with President Trump and support his agenda, particularly his outstanding appointments to the federal judiciary” (Sept.&nbsp;18, 2020).</p>
+<ol type="i">
+<li>Extract the 2016 principle and state it as a conditional or a universal (A-form) claim.</li>
+<li>Apply the chapter’s definition of inconsistency: can the 2016 principle and the 2020 action both stand — same sense, same time? Show your work.</li>
+<li>Play the charitable reconstructor: supply the missing premise that would make the two positions consistent. Then evaluate that premise — is it principled or ad hoc? What would you need to know to decide?</li>
+</ol>
+<p><strong>11. Circles, wholes, and parts (b, c)</strong> Categorical logic and its neighborhood.</p>
+<ol type="i">
+<li>Test each syllogism with a Venn diagram and give a verdict. One of the four is invalid — find it, and describe the situation the diagram leaves open.
+<ul>
+<li>All A are B. All B are C. ∴ All A are C.</li>
+<li>All A are B. Some B are C. ∴ Some A are C.</li>
+<li>No M are P. All S are M. ∴ No S are P.</li>
+<li>Some M are not P. All M are S. ∴ Some S are not P.</li>
+</ul></li>
+<li>“When you get older, you’ll get more conservative.” Translate this into an A-form categorical claim, refute it as stated, and then say what happens to the argument if its author retreats to “most.”</li>
+<li>Classify each inference as composition or division and say whether it works in this case: - Every part of the engine is lightweight, so the engine is lightweight. - The choir is magnificent, so each singer in it is magnificent. - Every part of the fence is wooden, so the fence is wooden.</li>
+<li>The pattern behind (iii): find one property that <em>does</em> transmit from parts to whole and one that doesn’t, using examples of your own.</li>
+</ol>
+<p><strong>12. Forge a chain, then fray it (d, e)</strong> Take a position you actually hold — something contested, not a fact.</p>
+<ol type="i">
+<li>Build a deductive case for it: at least two of the six patterns, chained (for instance, an HS feeding an MT, or a dilemma whose horn is defended by a mini-reductio). Standard form. For every conditional premise, tag which of the four kinds of connection it posits.</li>
+<li>Mark the weakest link — the premise you’d least like to defend in public — and say what evidence it would take to shore it up.</li>
+<li>Now the style variant, with your profile from <a href="../chapters/02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a> in hand: sketch how a <em>cable</em> thinker would support the same conclusion — three or four independent strands of support, none decisive alone. Two or three sentences per strand is plenty.</li>
+<li>One honest sentence: which of the two felt like home, and what did the foreign one force you to notice? (Chain thinkers usually discover their conditional was carrying the whole argument; cable thinkers usually discover they’d never stated their conclusion precisely enough to chain to.)</li>
+</ol>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cslassiter\.github\.io\/reasoning-textbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/06-deduction.html" class="pagination-link" aria-label="Deduction — when the story has no choice">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Deduction — when the story has no choice</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-probability.html" class="pagination-link" aria-label="Probability — reasoning with the odds">
+        <span class="nav-page-text"><span class="chapter-title">Probability — reasoning with the odds</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Charles Lassiter · Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

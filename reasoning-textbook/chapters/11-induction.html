@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reasoning under risk — induction – Reasoning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../exercises/11-induction-exercises.html" rel="next">
+<link href="../exercises/10-values-exercises.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/11-induction.html">Part IV — Induction: reasoning under risk</a></li><li class="breadcrumb-item"><a href="../chapters/11-induction.html"><span class="chapter-title">Reasoning under risk — induction</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Reasoning</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/cslassiter" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding: what reasoning is for</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-understanding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/01-understanding-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-argument-styles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/02-argument-styles-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-argument-basics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/03-argument-basics-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-language-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Saying what you mean — language tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/04-language-tools-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Saying what you mean — language tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Structural rationality: making beliefs fit together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-two-rationalities.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/05-two-rationalities-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-deduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/06-deduction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/07-probability-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Substantive rationality: responding to reasons</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reasons.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/08-reasons-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-narratives.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/09-narratives-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Values — what makes things matter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/10-values-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Values — what makes things matter</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Induction: reasoning under risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-induction.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Reasoning under risk — induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/11-induction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning under risk — induction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Analogies and metaphors: reasoning by likeness</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-analogies-metaphors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analogies and metaphors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/12-analogies-metaphors-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Analogies and metaphors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Reasoning together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-reasoning-together.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/13-reasoning-together-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Coda</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-coda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Coda: pulling it together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/14-coda-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Coda — pulling it together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fallacies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fallacy index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Symbols and notation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/argument-forms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Argument forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#chains-and-cables" id="toc-chains-and-cables" class="nav-link active" data-scroll-target="#chains-and-cables">Chains and cables</a></li>
+  <li><a href="#strong-not-valid-the-vocabulary-of-risk" id="toc-strong-not-valid-the-vocabulary-of-risk" class="nav-link" data-scroll-target="#strong-not-valid-the-vocabulary-of-risk">Strong, not valid: the vocabulary of risk</a></li>
+  <li><a href="#why-inductive-conclusions-stay-open" id="toc-why-inductive-conclusions-stay-open" class="nav-link" data-scroll-target="#why-inductive-conclusions-stay-open">Why inductive conclusions stay open</a></li>
+  <li><a href="#generalizing-from-some-to-all-or-most" id="toc-generalizing-from-some-to-all-or-most" class="nav-link" data-scroll-target="#generalizing-from-some-to-all-or-most">Generalizing: from some to all (or most)</a>
+  <ul class="collapse">
+  <li><a href="#samples-and-populations" id="toc-samples-and-populations" class="nav-link" data-scroll-target="#samples-and-populations">Samples and populations</a></li>
+  <li><a href="#two-fallacies-of-the-leap" id="toc-two-fallacies-of-the-leap" class="nav-link" data-scroll-target="#two-fallacies-of-the-leap">Two fallacies of the leap</a></li>
+  <li><a href="#a-note-on-questions" id="toc-a-note-on-questions" class="nav-link" data-scroll-target="#a-note-on-questions">A note on questions</a></li>
+  <li><a href="#reading-the-numbers-honestly" id="toc-reading-the-numbers-honestly" class="nav-link" data-scroll-target="#reading-the-numbers-honestly">Reading the numbers honestly</a></li>
+  </ul></li>
+  <li><a href="#from-correlation-to-cause" id="toc-from-correlation-to-cause" class="nav-link" data-scroll-target="#from-correlation-to-cause">From correlation to cause</a>
+  <ul class="collapse">
+  <li><a href="#mills-methods-how-to-interrogate-a-cause" id="toc-mills-methods-how-to-interrogate-a-cause" class="nav-link" data-scroll-target="#mills-methods-how-to-interrogate-a-cause">Mill’s methods: how to interrogate a cause</a></li>
+  <li><a href="#what-kind-of-cause-is-it" id="toc-what-kind-of-cause-is-it" class="nav-link" data-scroll-target="#what-kind-of-cause-is-it">What kind of cause is it?</a></li>
+  <li><a href="#two-fallacies-of-causation" id="toc-two-fallacies-of-causation" class="nav-link" data-scroll-target="#two-fallacies-of-causation">Two fallacies of causation</a></li>
+  <li><a href="#compared-to-what-causes-and-counterfactuals" id="toc-compared-to-what-causes-and-counterfactuals" class="nav-link" data-scroll-target="#compared-to-what-causes-and-counterfactuals">Compared to what? Causes and counterfactuals</a></li>
+  <li><a href="#draw-the-story-causal-diagrams" id="toc-draw-the-story-causal-diagrams" class="nav-link" data-scroll-target="#draw-the-story-causal-diagrams">Draw the story: causal diagrams</a></li>
+  <li><a href="#when-you-cant-run-the-experiment" id="toc-when-you-cant-run-the-experiment" class="nav-link" data-scroll-target="#when-you-cant-run-the-experiment">When you can’t run the experiment</a></li>
+  <li><a href="#causes-live-in-systems" id="toc-causes-live-in-systems" class="nav-link" data-scroll-target="#causes-live-in-systems">Causes live in systems</a></li>
+  </ul></li>
+  <li><a href="#appeal-to-ignorance-when-nothing-is-not-evidence-and-when-it-is" id="toc-appeal-to-ignorance-when-nothing-is-not-evidence-and-when-it-is" class="nav-link" data-scroll-target="#appeal-to-ignorance-when-nothing-is-not-evidence-and-when-it-is">Appeal to ignorance: when nothing is not evidence — and when it is</a></li>
+  <li><a href="#inference-to-the-best-explanation" id="toc-inference-to-the-best-explanation" class="nav-link" data-scroll-target="#inference-to-the-best-explanation">Inference to the best explanation</a>
+  <ul class="collapse">
+  <li><a href="#testing-an-explanation" id="toc-testing-an-explanation" class="nav-link" data-scroll-target="#testing-an-explanation">Testing an explanation</a></li>
+  <li><a href="#when-an-explanation-cheats-begging-the-question" id="toc-when-an-explanation-cheats-begging-the-question" class="nav-link" data-scroll-target="#when-an-explanation-cheats-begging-the-question">When an explanation cheats: begging the question</a></li>
+  <li><a href="#the-web-of-belief-why-no-single-test-decides" id="toc-the-web-of-belief-why-no-single-test-decides" class="nav-link" data-scroll-target="#the-web-of-belief-why-no-single-test-decides">The web of belief: why no single test decides</a></li>
+  <li><a href="#the-explanation-that-wins-by-leaving-things-out" id="toc-the-explanation-that-wins-by-leaving-things-out" class="nav-link" data-scroll-target="#the-explanation-that-wins-by-leaving-things-out">The explanation that wins by leaving things out</a></li>
+  <li><a href="#how-sure-should-you-be-explanation-and-risk" id="toc-how-sure-should-you-be-explanation-and-risk" class="nav-link" data-scroll-target="#how-sure-should-you-be-explanation-and-risk">How sure should you be? Explanation and risk</a></li>
+  <li><a href="#the-same-evidence-more-than-one-good-story" id="toc-the-same-evidence-more-than-one-good-story" class="nav-link" data-scroll-target="#the-same-evidence-more-than-one-good-story">The same evidence, more than one good story</a></li>
+  </ul></li>
+  <li><a href="#where-this-leaves-you" id="toc-where-this-leaves-you" class="nav-link" data-scroll-target="#where-this-leaves-you">Where this leaves you</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/11-induction.html">Part IV — Induction: reasoning under risk</a></li><li class="breadcrumb-item"><a href="../chapters/11-induction.html"><span class="chapter-title">Reasoning under risk — induction</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-induction" class="quarto-section-identifier"><span class="chapter-title">Reasoning under risk — induction</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>You check the weather app: 80% chance of rain, so you grab an umbrella. You’ve eaten at the dining hall two hundred times and never once been poisoned, so you eat there tonight without a second thought. A friend’s last five movie recommendations were great, so you trust the sixth. None of these is a proof. Every one of them could go wrong — the front stalls, the kitchen has a bad night, the sixth movie is a dud. And yet reaching for the umbrella, eating the tacos, and queuing up the film are all perfectly reasonable things to do.</p>
+<p>That’s the situation you’re actually in most of the time, and it’s where everything from Parts II and III has to work together. Part II asked whether your beliefs fit together. In <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a> you learned to build a chain — a deductive argument where, if the links hold, the conclusion is <em>guaranteed</em>. In <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a> you learned that most beliefs come in degrees, and that degrees of belief have rules of fit of their own. Part III asked the other question: whether your beliefs answer to the reasons you actually have. Evidence is the clearest case of a reason for belief (<a href="08-reasons.html" class="quarto-xref"><span>Responding to reasons — substantive rationality</span></a>), and responding to it well means letting it move you in proportion to its strength.</p>
+<p>The guarantee deduction offers is a beautiful thing, and it is also rare. Outside of mathematics and a few tidy corners of logic, you almost never get it. You get <em>evidence that points</em> — some of it strong, some of it weak, most of it able to be overturned tomorrow. Reasoning well with that kind of evidence takes both kinds of rationality at once. The structure comes from probability: your confidence has to hang together and move by the right amount when the evidence changes. The substance comes from the evidence itself: which sample was fair, which correlation is really a cause, which story the facts actually favor. No rule of fit settles those. Learning to handle both is the whole subject of this chapter, and it’s the biggest one in the book because it’s where you’ll spend most of your thinking life.</p>
+<p>The name for reasoning that runs on evidence-that-points rather than guarantees is <strong>induction</strong>: inference in which the premises can all be true and the conclusion still false, and yet we rightly count the inference as a good one. Induction is, at its heart, trying to predict the unseen from the seen — the future from the past, the population from the sample, the cause from the correlation. It never delivers certainty. Done well, it delivers something almost as good: rational confidence you can act on and revise.</p>
+<section id="chains-and-cables" class="level2">
+<h2 class="anchored" data-anchor-id="chains-and-cables">Chains and cables</h2>
+<p>Back in <a href="02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a> you met an image from the philosopher Charles Peirce, and now it earns its keep. Deduction, Peirce said, reasons like a <strong>chain</strong>: one line of links, each depending on the last, no stronger than its weakest link. Cut any link and the whole thing falls. That’s exactly the deduction of <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a> — and it’s why a single false premise sinks a valid argument.</p>
+<p>Induction reasons like a <strong>cable</strong>. A cable is many separate fibers, twisted together. No single fiber runs the whole length; no single fiber could hold the weight. But braid enough of them and the cable holds better than any chain, precisely <em>because</em> the load doesn’t ride on any one strand. Snap a fiber and the cable barely notices.</p>
+<p>This is the difference between the two great families of reasoning, and it explains why they feel so different from the inside. A deductive argument invites you to find the one bad link. An inductive argument asks a different question: <em>are there enough independent strands, and are they woven tightly enough, to bear the conclusion?</em> No individual piece of evidence for “smoking causes cancer” is a proof. But the autopsies, the dose-response curves, the animal studies, the cellular mechanisms, and the population statistics are independent strands, and together they make a cable you would be foolish to distrust.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you recorded a <strong>chain-versus-cable</strong> result in your style profile from <a href="02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a>, this is the chapter where it comes due. A chain-thinker walking into inductive reasoning has to learn to trust a conclusion that no single premise establishes — which can feel, at first, like being asked to accept hand-waving. A cable-thinker had the opposite job back in <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a>: forging one clean line when they’d rather throw six loose reasons at the wall. Neither instinct is wrong. Both temperaments have to learn to visit the other.</p>
+</div>
+</div>
+</section>
+<section id="strong-not-valid-the-vocabulary-of-risk" class="level2">
+<h2 class="anchored" data-anchor-id="strong-not-valid-the-vocabulary-of-risk">Strong, not valid: the vocabulary of risk</h2>
+<p>Here is a rule to burn into your memory, because getting it wrong marks you instantly as someone who hasn’t learned the difference:</p>
+<blockquote class="blockquote">
+<p>Deductive arguments are <strong>valid</strong> or <strong>invalid</strong>. Inductive arguments are <strong>strong</strong> or <strong>weak</strong>. It is a plain mistake to call an inductive argument valid.</p>
+</blockquote>
+<p>Validity is all-or-nothing: either the premises guarantee the conclusion or they don’t. Strength comes in <em>degrees</em>. Following <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a> and the vocabulary of the philosopher Matthew J. Van Cleave, a <strong>strong argument</strong> is one whose premises, if true, would make its conclusion <em>probable</em> — not certain, probable. A weak argument is one whose premises, even if true, barely move the needle. “Nearly every Gonzaga senior I’ve met has a work-study job, so the senior sitting next to me probably does too” is reasonably strong. “The last three coin flips were heads, so the next one will be too” is weak — worse than weak, since the flips are independent and, as <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a> put it, the coin has no memory.</p>
+<p>Validity had a partner called soundness: a <strong>sound</strong> argument is a valid one with all true premises. Strength has the exact same partner, under a different name. A <strong>cogent argument</strong> is a strong argument whose premises are all true. That’s the gold standard for induction — strong <em>and</em> true — just as soundness was the gold standard for deduction. When you evaluate an inductive argument you’re really asking two separate questions: is the inference strong (do the premises, if true, make the conclusion likely?), and are the premises actually true? A cable can be beautifully woven out of threads that turn out to be rotten. They’re the same two questions <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a> asked, and they line up with the two kinds of rationality the same way: the first asks how premises and conclusion hang together, the second whether the premises are true. Cogency is where structure and substance meet. (One difference you’ll feel all chapter: in induction even the first question leans on substance. Whether a sample is fair or a correlation is a cause is never settled by form alone.)</p>
+<p>Notice what strength buys and what it costs. It buys reach: you get to talk about the future, the unobserved, the whole population, the hidden cause — things deduction can’t touch without simply assuming them. It costs certainty. And that cost has a name and a consequence.</p>
+</section>
+<section id="why-inductive-conclusions-stay-open" class="level2">
+<h2 class="anchored" data-anchor-id="why-inductive-conclusions-stay-open">Why inductive conclusions stay open</h2>
+<p>Two things keep inductive conclusions permanently on probation.</p>
+<p>The first is that <strong>new evidence can arrive.</strong> A conclusion that was strong on Monday’s evidence can be demoted on Tuesday’s. In <a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a> you sorted claims by how open they are to revision. A <strong>defeasible</strong> claim is one that further evidence could overturn; an indefeasible one — “nothing is larger than itself” — is not the kind of thing evidence bears on at all. <em>Every</em> inductive conclusion is defeasible. “Clinton will win on Tuesday” was a defeasible judgment, and Tuesday defeated it. This isn’t a flaw in induction; it’s the price of talking about a world you haven’t finished observing. The mature response is not to demand certainty induction can’t give, but to hold inductive beliefs <em>proportionally</em> — confidently when the cable is thick, loosely when it’s thin, and always with a mental note that reads “unless something changes.”</p>
+<p>The second is <strong>underdetermination</strong>, which we’ll meet properly at the end of this chapter: the same body of evidence can usually be fit by more than one story, so evidence alone rarely forces a single conclusion. Both of these are reasons to speak of strength rather than certainty, and to treat “I’m certain” as a psychological report rather than a logical achievement.</p>
+<p>With the vocabulary in place, we can walk through the three great inductive moves: generalizing from a sample, arguing from correlation to cause, and inferring the best explanation. Probability isn’t a fourth move so much as the toolkit all three draw on, and you already carry it from <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a>. Each move is a way of weaving a cable. Each has its own characteristic ways of going wrong — and this is where the fallacies of induction live.</p>
+</section>
+<section id="generalizing-from-some-to-all-or-most" class="level2">
+<h2 class="anchored" data-anchor-id="generalizing-from-some-to-all-or-most">Generalizing: from some to all (or most)</h2>
+<p>You survey the people around you and project to the ones you haven’t met. That’s the most common inductive move there is, and it has a clean skeleton.</p>
+<p>An <strong>enumerative induction</strong> reasons from observed instances to a general claim:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{P1. } a_1 \text{ is } P \\
+&amp;\text{P2. } a_2 \text{ is } P \\
+&amp;\text{P3. } a_3 \text{ is } P \; (\ldots) \\
+&amp;\therefore \text{ All } a \text{ are } P
+\end{aligned}
+\]</span></p>
+<p>Every raven anyone has catalogued has been black, so: all ravens are black. Weaken the conclusion’s quantifier and you get the more honest everyday version — <em>most</em> ravens, or <em>most</em> of the time — which is easier to support and, not coincidentally, less exciting to assert. A close cousin, the <strong>singular enumerative induction</strong>, projects to just the <em>next</em> case instead of to all of them: every shuttle these past weeks came at 8:05, so tomorrow’s will too. That’s the umbrella and the dining hall — prediction of one unseen case from many seen ones. It’s also, David Hume famously noticed, the shape of your confidence that the sun will rise tomorrow, a confidence nothing in past sunrises can strictly guarantee. Hold that discomfort; it’s the honest starting point.</p>
+<p>A third pattern turns a known proportion into a bet about an individual. A <strong>statistical syllogism</strong> runs:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{P1. } X\% \text{ of } P \text{ are } Q \\
+&amp;\text{P2. } a \text{ is a } P \\
+&amp;\therefore \text{ With probability } X\%, \; a \text{ is } Q
+\end{aligned}
+\]</span></p>
+<p>Suppose about 76% of a college’s graduates one year were employed within months. Dana graduated from that college that year; so Dana was probably employed. The strength of the conclusion is dialed directly by the statistic: 99% makes it strong, 55% makes it a coin toss dressed up in numbers.</p>
+<p>Whenever you meet a generalization — yours or someone else’s — pin down three things before you evaluate it:</p>
+<ol type="1">
+<li>the <strong>quantifier</strong> (all, most, many, some, few, rarely);</li>
+<li>the <strong>thing</strong> being generalized about; and</li>
+<li><strong>what</strong> is being said of it.</li>
+</ol>
+<p>“Americans distrust experts” hides its quantifier — is it <em>all</em> Americans, <em>most</em>, or <em>some vocal ones on your feed</em>? The claim’s strength and even its meaning ride on which. And notice a covert generalization is still a generalization: “Joe is selfish” quietly claims that across occasions, Joe tends toward selfishness. Say of any group that they <em>are</em> some way, and you’ve made a generalization you now owe evidence for.</p>
+<section id="samples-and-populations" class="level3">
+<h3 class="anchored" data-anchor-id="samples-and-populations">Samples and populations</h3>
+<p>Generalizing always means using a part to guess about a whole. The whole is the <strong>population</strong> — every item you mean your conclusion to cover. The part you actually observe is the <strong>sample</strong>. And here’s the permanent, unfixable fact about samples: a sample is never as diverse as its population. If it were, it would <em>be</em> the population. So the only real question is whether your sample is <em>unrepresentative in ways that matter</em> for what you’re claiming.</p>
+<p>Several things push a sample toward representativeness or away from it.</p>
+<p><strong>Size</strong> helps, but less than people think, and only up to a point. A bigger sample smooths out random flukes. It does nothing to fix a <em>systematic</em> skew — a poll of ten thousand people who all opted in from one website is still a poll of the kind of person who opts in from that website.</p>
+<p><strong>Randomness</strong> is the real workhorse: if every member of the population has an equal shot at landing in your sample, then the sample’s biases tend to cancel. True randomness is hard. The psych survey a professor emails to their own students isn’t random — it reaches only their students, and among those, only the ones who answer.</p>
+<p><strong>Stratifying</strong> buys representativeness deliberately. Divide the population by some property that matters — class year, major, region — and sample randomly within each stratum. Now you can’t accidentally draw a sample that’s all first-years.</p>
+<p>And then there are the ways sampling quietly rots:</p>
+<ul>
+<li>A <strong>self-selecting sample</strong> is built from people who chose to be in it, and choosing is rarely random. When an administrator says “students are telling us they want faculty to monitor their mental health,” the students <em>telling</em> them are exactly the students inclined to speak up — not a cross-section of the student body. Online polls are self-selection in its purest, most misleading form.</li>
+<li>A <strong>convenience sample</strong> is just whoever was easy to reach: the friends you texted, the people in this room.</li>
+<li>A <strong>snowball sample</strong> grows by having subjects recruit other subjects — legitimate for reaching hard-to-find groups, dangerous if you forget that friends tend to resemble friends.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>When is a sample of one enough?</strong> When the property is all-or-none across the population. You don’t have to read every copy of today’s newspaper to know what all copies say — one copy settles it, because they’re printed identical. The trick is knowing when you’re in an all-or-none situation (every copy of a print run) and when you’re emphatically not (every voter’s opinion).</p>
+</div>
+</div>
+</section>
+<section id="two-fallacies-of-the-leap" class="level3">
+<h3 class="anchored" data-anchor-id="two-fallacies-of-the-leap">Two fallacies of the leap</h3>
+<p>Generalizing badly has two classic failure modes, and they’re worth naming because you’ll catch yourself in both.</p>
+<p>A <strong>hasty generalization</strong> leaps to a broad conclusion from too few cases. One rude driver from Idaho does not license “Idaho drivers are rude.” Two friends who loved a class don’t establish that “everyone loves that class.” The tell is a strong quantifier (“all,” “always,” “everyone”) resting on a handful of instances. Reasoning from anecdotes is hasty generalization’s natural habitat; a good instinct, when a vivid story is doing the arguing, is to ask <em>how many cases is this, really, and how were they chosen?</em></p>
+<p>A <strong>biased sample</strong> leaps from a sample that was skewed to begin with. This is the deeper error, because a biased sample can be <em>huge</em> and still wrong — size doesn’t rescue it. A magazine that surveys its own subscribers about their reading habits will get a lot of responses and a completely warped picture of the country. Every self-selecting online poll is a biased sample wearing the costume of data.</p>
+</section>
+<section id="a-note-on-questions" class="level3">
+<h3 class="anchored" data-anchor-id="a-note-on-questions">A note on questions</h3>
+<p>Sampling is often done by <em>asking</em>, and questions can be rigged. A <strong>loaded question</strong> smuggles in a presupposition you can’t address without seeming to accept it. “How much did you have to drink tonight?” presupposes you were drinking; answer “none” and you’re already on the back foot. In a survey, a loaded item (“Do you support the mayor’s reckless spending?”) contaminates the data at the source, because it isn’t measuring opinion — it’s measuring how people react to a built-in accusation. When you read a poll, read the actual wording of the questions. Half of polling malpractice hides there.</p>
+</section>
+<section id="reading-the-numbers-honestly" class="level3">
+<h3 class="anchored" data-anchor-id="reading-the-numbers-honestly">Reading the numbers honestly</h3>
+<p>Generalizations often arrive dressed in statistics, and a little literacy goes a long way. Four ideas, one honest paragraph each — enough to keep you from being fooled, not enough to make you a statistician.</p>
+<p><strong>Margin of error.</strong> No sample nails the population exactly, and the margin of error is an admission of that: it’s the band around a poll’s number where the true value probably sits. A candidate “leading 44.6% to 43.5%” with a margin of error of plus-or-minus 3 points is not leading at all — the two bands overlap almost entirely, and the race is a tie the headline is pretending to break. Rule of thumb: when two reported numbers are close and no margin of error is given, be very suspicious.</p>
+<p><strong>Effect size.</strong> A finding can be real and still trivial. “Voter-ID laws reduce fraud” can be a genuine, non-accidental effect <em>and</em> an effect so small — a handful of cases in millions of ballots — that it decides nothing you actually care about. Statistical significance tells you an effect is probably there. Effect size tells you whether it’s big enough to matter. Never let the first stand in for the second.</p>
+<p><strong>Background rates.</strong> “Voter fraud is up 50% in a decade” sounds alarming until you learn there were twelve cases ten years ago; a 50% rise is now eighteen. A percentage change is meaningless without the base it’s a change <em>from</em>, and dramatic-sounding percentages of tiny numbers are a favorite trick of bad-faith persuasion. If that sounds familiar, it should: it’s the base-rate lesson of <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a>, turned on a headline.</p>
+<p><strong>p-values.</strong> When researchers say a result is “significant,” they usually mean its <strong>p-value</strong> is below 0.05 — that if there were really no effect, data this striking would show up by chance less than one time in twenty. That’s a useful guardrail, not a magic certificate. Run twenty pointless studies and, on average, one clears the bar by luck alone; and a published p-value says nothing about whether the effect is <em>large</em> (see effect size) or the sample <em>representative</em> (see above). Treat “p &lt; 0.05” as “worth a look,” not “proven.”</p>
+</section>
+</section>
+<section id="from-correlation-to-cause" class="level2">
+<h2 class="anchored" data-anchor-id="from-correlation-to-cause">From correlation to cause</h2>
+<p>Everything in the causal section starts from a single humble fact: two things move together. Ice-cream sales and drownings both rise in July. Kids with bigger vocabularies have bigger feet. Countries that eat more chocolate win more Nobel Prizes. These are <strong>correlations</strong> — regular associations — and correlations are <em>cheap</em>. With a big enough dataset you can find robust correlations between almost anything; there’s an entire cottage industry of charts pairing cheese consumption with deaths by bedsheet entanglement. A correlation is where causal reasoning <em>starts</em>, never where it ends.</p>
+<p>Correlations come in two flavors. A <strong>positive</strong> correlation means the two rise and fall together (more smoking, more trouble climbing stairs). A <strong>negative</strong> correlation means one rises as the other falls (more crossword puzzles in old age, less dementia). And they come in strengths — statisticians put a number on it from 0 (no relationship) to 1 (perfect) — but you don’t need the math to hold the key idea: <em>a correlation, however strong, does not tell you what’s causing what.</em></p>
+<p>Because whenever A and B are correlated, there are four familiar possibilities, and you have to rule out three of them before you can claim the first:</p>
+<ol type="1">
+<li><strong>A causes B.</strong> (Smoking causes the coughing.)</li>
+<li><strong>B causes A.</strong> The arrow runs the other way. (Do rich people vote a certain way, or does voting that way come with getting rich?)</li>
+<li><strong>A common cause C produces both.</strong> Ice cream doesn’t drown anyone; summer heat drives <em>both</em> ice-cream sales and swimming. Vocabulary doesn’t grow feet; being older grows both.</li>
+<li><strong>Coincidence.</strong> With enough variables, some will line up by pure chance. The chocolate and the Nobel Prizes.</li>
+</ol>
+<p>Most bad causal reasoning is just forgetting that options 2, 3, and 4 exist. When someone announces that A causes B because the two go together, the first move — always — is to ask, <em>couldn’t it be the reverse, a common cause, or a fluke?</em> (There’s a fifth, less familiar possibility — that the correlation was manufactured by the way the cases were selected. It needs a tool you don’t have yet, so it waits until later in this section.)</p>
+<section id="mills-methods-how-to-interrogate-a-cause" class="level3">
+<h3 class="anchored" data-anchor-id="mills-methods-how-to-interrogate-a-cause">Mill’s methods: how to interrogate a cause</h3>
+<p>To move from “correlated” to “causes,” you need a <em>story</em> about how the one produces the other, and you test that story by comparing cases. The nineteenth-century philosopher John Stuart Mill catalogued the comparisons, and they formalize something you already do intuitively.</p>
+<ul>
+<li><strong>Method of agreement.</strong> If every case where the effect shows up shares one factor — even though the cases differ in everything else — that shared factor is a suspect. Everyone at the potluck who got sick ate the potato salad, though they ate wildly different things otherwise: look at the potato salad.</li>
+<li><strong>Method of difference.</strong> If two cases are alike in every way except one, and the effect appears in one but not the other, that one difference is a suspect. Two identical seedlings, same soil, same water; one gets fertilizer and thrives. The fertilizer.</li>
+<li><strong>Joint method.</strong> Run both together — the factor present whenever the effect is present <em>and</em> absent whenever it’s absent. This is stronger than either alone, and it’s the logic behind a controlled experiment.</li>
+<li><strong>Method of concomitant variation.</strong> When you can’t add or remove a factor cleanly, watch whether they move <em>together by degrees</em>: the more medicine, the less pain; the more you dial one, the more the other tracks. Dose-response relationships are this method at work.</li>
+<li><strong>Method of residues.</strong> Subtract the effects you can already account for, and attribute what’s left over to what’s left over. The dish is sweet, sour, and spicy; you know the sugar explains the sweet and the vinegar the sour; so the peppers, the remaining factor, explain the remaining spice.</li>
+</ul>
+<p>Mill’s methods are genuinely powerful, and there’s a genuine trap in them, which is worth flagging: <strong>with a big enough dataset, you can run these methods and turn up “causes” that are pure coincidence.</strong> The methods narrow suspects; they don’t convict. A robust correlation that survives Mill’s methods still owes you a plausible mechanism and still has to beat those other three possibilities. Keep a grain of salt in your pocket.</p>
+</section>
+<section id="what-kind-of-cause-is-it" class="level3">
+<h3 class="anchored" data-anchor-id="what-kind-of-cause-is-it">What kind of cause is it?</h3>
+<p>“X causes Y” hides a lot of different relationships, and naming them keeps you honest about what you’re actually claiming. It helps to sort causes along four axes.</p>
+<p><strong>How the condition is structured (necessary, sufficient, and the realistic middle).</strong> A <strong>necessary</strong> cause is required for the effect but may not be enough on its own: oxygen is necessary for fire, but oxygen alone won’t light your desk. A <strong>sufficient</strong> cause is enough on its own but may not be the only route: a particular virus is sufficient for a fever, but plenty of other things cause fevers too. Pure cases of a single necessary-and-sufficient cause are rare in the wild. What you usually find is a <em>bundle</em> — conditions that are, in the useful phrase, <strong>individually necessary and jointly sufficient</strong> (INJS): striking a match needs oxygen <em>and</em> fuel <em>and</em> friction, no one of them enough alone, all of them together enough.</p>
+<p>Real causal talk is subtler still, and it’s worth meeting the concept the philosopher J.L. Mackie built to capture it: the <strong>INUS condition</strong> — an <em>insufficient but necessary part of an unnecessary but sufficient condition</em>. Unpack it on the match. The struck match is:</p>
+<ul>
+<li><em>insufficient</em> on its own (a match in a vacuum does nothing), but</li>
+<li>a <em>necessary part</em> of a bundle (match + oxygen + fuel) that <em>is</em> sufficient to start the fire; and that bundle is</li>
+<li><em>unnecessary</em>, because it isn’t the only sufficient bundle — faulty wiring, a dropped cigarette, or a lightning strike would each do the job without any match at all.</li>
+</ul>
+<p>When the fire investigator says “the match caused the fire,” this is what they mean, whether they know the acronym or not: the match was the necessary-part-of-one-sufficient-bundle that happened to be the one in play. Almost every everyday cause you’ll ever name is an INUS condition. Seeing that is a cure for a lot of sloppy argument — because it shows why “but the fire needed oxygen too!” is not a rebuttal to “the match caused it,” and why “smoking doesn’t cause cancer, my grandfather smoked till ninety” misunderstands what the causal claim ever asserted.</p>
+<p><strong>How far away the cause is.</strong> A <strong>proximal</strong> cause is close in space and time to its effect (the antibiotic clears the infection; the stubbed toe hurts). A <strong>distal</strong> cause is far off (an evolutionary pressure a million years back; a policy from the 1990s). When people talk about “structural” or “systemic” causes — structural racism, say — they’re usually pointing at distal causes, and part of what makes those arguments hard is that the chain from distal cause to present effect runs through so many links.</p>
+<p><strong>How wide the claim is.</strong> A <strong>general</strong> causal story covers a whole class of cases (what drives the racial wealth gap across the country). A <strong>singular</strong> one explains a single event (why <em>this</em> particular riot happened on <em>that</em> particular day). They call for different evidence, and confusing them — treating one dramatic case as if it settled the general pattern, or vice versa — is a quiet, common mistake.</p>
+<p><strong>Which direction the “because” points.</strong> An <strong>end-oriented</strong> cause names a goal — <em>I drank the coffee in order to wake up</em>. A <strong>medial-oriented</strong> cause names an antecedent step — <em>I drank the coffee because I was tired</em>. Same cup, two genuinely different causal stories, picked out by whether you’re explaining toward a purpose or from a prior condition.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your <strong>mechanism-versus-pattern</strong> result from <a href="02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a> surfaces right here. A mechanism-thinker isn’t satisfied until they can tell one of these causal stories — until they can see the machinery turning. A pattern-thinker is content once the regularity is robust enough to predict with, mechanism or no. Both are legitimate, and they’re good at different jobs: the pattern-thinker will predict next month’s outbreak from the correlations while the mechanism-thinker is still working out the biology, and the mechanism-thinker will know how to <em>intervene</em> — which lever to pull — where the pattern-thinker can only forecast. Ask yourself which one you are, because it decides which explanations feel “finished” to you, and that feeling can mislead.</p>
+</div>
+</div>
+</section>
+<section id="two-fallacies-of-causation" class="level3">
+<h3 class="anchored" data-anchor-id="two-fallacies-of-causation">Two fallacies of causation</h3>
+<p><strong>Post hoc</strong> — short for <em>post hoc ergo propter hoc</em>, “after this, therefore because of this” — is concluding that because B followed A, A caused B. You took the supplement and your cold cleared up in a week; but colds clear up in a week regardless. The team wore the lucky socks and won; the socks are option 4, coincidence, wearing a jersey. Sequence in time is one strand of a causal cable, never the whole thing.</p>
+<p>A <strong>slippery slope</strong> argues that one step will inevitably slide to an extreme, without showing that the slide is real — that each step actually causes the next. “If we allow students to retake one exam, soon they’ll demand to retake all of them, and then grades will mean nothing.” Maybe. But that’s a <em>causal</em> claim about a chain of consequences, and it owes evidence at every joint. Sometimes the slope is genuinely slippery — some first steps really do set up the second. The fallacy is asserting the slide instead of demonstrating it, treating a vivid worst case as if naming it proved it would happen.</p>
+</section>
+<section id="compared-to-what-causes-and-counterfactuals" class="level3">
+<h3 class="anchored" data-anchor-id="compared-to-what-causes-and-counterfactuals">Compared to what? Causes and counterfactuals</h3>
+<p>Mill’s methods are nearly two centuries old. Statisticians, economists, and computer scientists have since built sharper tools for the same job, and three of them are worth carrying even if you never take a statistics course. The first starts from a question that sounds too simple to help: <em>compared to what?</em></p>
+<p>The registrar pulls the numbers for a large intro course. Students who used the tutoring center averaged 72 on the final. Students who never set foot in it averaged 90. Should the college close the tutoring center?</p>
+<p>You know enough to hesitate — that’s a correlation, and correlations are cheap. But hesitating isn’t the same as knowing what went wrong. For that, get clear on what the claim “tutoring helps” even says.</p>
+<p>Take one student, Ana. For tutoring to have helped Ana doesn’t mean she outscored somebody else. It means she scored higher than <em>she herself would have</em> without it. A causal claim compares two versions of the world that differ in one respect: the one where Ana went to tutoring and the one where she didn’t. The version that didn’t happen is the <strong>counterfactual</strong>.</p>
+<p>This was a philosopher’s idea before it was a statistician’s. Mill explained what it means for a man to die <em>in consequence of</em> eating a dish by saying that he would not have died if he had not eaten it, and David Lewis built his whole account of causation on the same thought: a cause is something that makes a difference from what would have happened without it. It’s also Mill’s method of difference pushed to its limit. The two cases “alike in every way except one” are the same person, at the same moment, with and without.</p>
+<p>Statisticians call the two versions Ana’s <strong>potential outcomes</strong>: her score if tutored, and her score if not. The gap between them is the effect of tutoring <em>on Ana</em>. (The cause under study gets called the <em>treatment</em>, whether it’s a drug, a law, or an hour of tutoring.)<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Now the catch, and it’s serious enough to have earned a grand name: the <strong>fundamental problem of causal inference</strong>. You can never observe both of Ana’s potential outcomes. Once she walks into the tutoring center, the score she would have earned without it isn’t hidden somewhere waiting to be found. The economist Scott Cunningham, whose textbook this section leans on, puts the difference this way: lost car keys are missing, but they exist; a counterfactual is missing the way unicorns are missing. So more data never fixes it — “no matter how big our dataset gets, it will always be too small by half.”</p>
+<p>Nobody, then, ever sees an individual effect. The most you can hope to learn is an average: the <strong>average treatment effect</strong>, which is the average, across a group, of everyone’s individual effect. To see why even that is hard, cheat. Imagine you could see what no registrar can — <em>both</em> potential outcomes for six students. The numbers in parentheses are the ones that never happened.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Student</th>
+<th style="text-align: center;">Score with tutoring</th>
+<th style="text-align: center;">Score without</th>
+<th style="text-align: center;">Effect of tutoring</th>
+<th style="text-align: center;">Went to tutoring?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">(60)</td>
+<td style="text-align: center;">+10</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">(64)</td>
+<td style="text-align: center;">+8</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">(68)</td>
+<td style="text-align: center;">+6</td>
+<td style="text-align: center;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">(88)</td>
+<td style="text-align: center;">86</td>
+<td style="text-align: center;">+2</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">(92)</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">+2</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">(96)</td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">+2</td>
+<td style="text-align: center;">no</td>
+</tr>
+</tbody>
+</table>
+<p>Read the effect column first. Tutoring raised every single student’s score — by 5 points on average. Now read the table the way the registrar has to, using only the numbers outside the parentheses. The tutored students averaged 72; the rest averaged 90. That comparison says tutoring costs you 18 points. Wrong size, wrong sign.</p>
+<p>The parentheses show why. The students who went to tutoring were the ones who were struggling: without it they would have averaged 64, against the others’ 90. So the registrar’s comparison isn’t tutoring versus no tutoring. It’s strugglers-with-tutoring versus strong-students-without. The 18-point deficit is two things added together — what tutoring did for the students who used it (+8) and where those students would have stood anyway (26 points back): 8 − 26 = −18.</p>
+<p>That second piece is <strong>selection bias</strong>: the part of a difference between two groups that comes from how they would have differed anyway. (Don’t confuse it with the biased <em>samples</em> from earlier in this chapter. That was about who got into your sample. This is about who got into the treatment.)</p>
+<p>Notice why it happened. Nobody assigned these students to tutoring. They went because they expected it to help, and people who expect a treatment to help them are reliably different from people who don’t bother. Cunningham tells the same story with aliens who watch a hospital during the COVID-19 pandemic, notice that patients on ventilators die more often than patients off them, and helpfully unplug the ventilators. The sickest patients were on the machines <em>because</em> they were the sickest. People pick their treatments for reasons, and those reasons are tangled up with how they’d have fared anyway. That is the most common way a correlation lies about a cause.</p>
+<p>Notice, too, that “does tutoring work?” has turned into several questions. The average effect for the students who went was +8; for the students who didn’t, +2; for everyone, +5. All three numbers are true. Which one you need depends on whether you’re deciding to keep the center open, expand it, or make it mandatory.</p>
+<p>And the table tells you what an experiment is <em>for</em>. Let a coin flip decide who gets tutoring, and strugglers and strong students land on both sides in roughly equal numbers. Now the two groups would have scored about the same without tutoring, so whatever difference shows up is the tutoring. That’s Mill’s joint method with one ingredient he lacked: when chance picks the groups, it balances the differences you thought of <em>and</em> the ones you didn’t. (Random <em>assignment</em> is not the random <em>sampling</em> from earlier in this chapter, though they share a trick. Sampling at random makes your sample resemble the population. Assigning at random makes your two groups resemble each other.)</p>
+<p>One last consequence, and it’s the mirror image of a slogan you already know. Correlation doesn’t establish causation — and <em>no</em> correlation doesn’t establish <em>no</em> causation. Cunningham’s example is a sailor crossing a lake in a gusting wind. She works the rudder constantly, and the boat holds a straight line. Watch from above and you’d see the rudder swinging and the heading not changing at all, and you might conclude the rudder is broken. It’s the only reason the boat is going straight. A cause can be hard at work exactly canceling something else.</p>
+</section>
+<section id="draw-the-story-causal-diagrams" class="level3">
+<h3 class="anchored" data-anchor-id="draw-the-story-causal-diagrams">Draw the story: causal diagrams</h3>
+<p>The second tool fits this book’s method almost suspiciously well. You’ve spent chapters learning that beliefs rest on stories. A <strong>causal diagram</strong> is a causal story drawn so that other people can check it: write down the things that matter, and draw an arrow from one to another wherever you claim the first directly causes the second.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Here is the tutoring story, written as the routes that connect tutoring to exam scores:</p>
+<pre><code>Tutoring → Exam score                    the effect we're asking about
+Tutoring ← Preparation → Exam score      a back door</code></pre>
+<p>Two routes. The first is the causal path we care about. The second leaves tutoring <em>against</em> the arrow, back to how prepared a student was coming in, and then runs forward to the exam: weak preparation sends students to tutoring, and weak preparation lowers scores. That route is a <strong>backdoor path</strong>, and the variable sitting on it — a cause of both the treatment and the outcome — is a <strong>confounder</strong>. (It’s the common cause from the list of possibilities above, under its working name.) A raw correlation between tutoring and scores lumps both routes together, and nothing in the correlation says how much belongs to which.</p>
+<p>The picture also tells you the repair: close the back door. Compare students who came in equally prepared — same placement score, same midterm — and preparation can no longer vary along with tutoring. Whatever difference remains inside such a group can’t be blamed on preparation. That’s what researchers mean by <strong>controlling for</strong> a variable: holding it fixed by comparing only cases that share its value. (You’ll also hear “conditioning on” it. It’s the same <em>given</em> as in the conditional probabilities of <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a>.)</p>
+<p>A diagram says two things that a paragraph lets you fudge. First, every arrow is a claim — <em>and so is every missing arrow.</em> The picture above asserts that nothing else both pushes students toward tutoring and moves their scores: not motivation, not a thirty-hour-a-week job. If you think that’s false, you know exactly what to do. Draw the arrow and argue for it. Cunningham’s way of putting it is that a diagram invites everyone to listen to the story together.</p>
+<p>Second, the diagram doesn’t come from the data. It comes from what you already know about how students, tutoring centers, and exams work. The aliens at the hospital had the data; what they lacked was the background. Back in <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a> you learned that every explanation rests on background assumptions. A causal diagram puts yours on the table, where someone can point at one and say <em>that arrow is wrong.</em></p>
+<p>Now turn two arrows around, and something strange happens.</p>
+<pre><code>Talent → Movie star ← Beauty</code></pre>
+<p>Two causes point <em>into</em> one effect. (The example is the sociologist Gabriel Rossman’s, by way of Cunningham.) Suppose talent and looks are completely unrelated across the population, and suppose becoming a movie star takes enough of the two combined. Now look only at movie stars. Among them, talent and looks will be <em>negatively</em> related: a star who isn’t especially good-looking must have gotten there on talent, and the reverse. Nothing about beauty lowers talent. The pattern was manufactured by looking only at people who had passed through the same gate.</p>
+<p>A variable with two arrows running into it is a <strong>collider</strong>, and it behaves in exactly the opposite way from a confounder. A confounder produces a misleading correlation <em>until</em> you hold it fixed. A collider produces none — until you hold it fixed, and then it does. That’s <strong>collider bias</strong>, and “holding it fixed” includes the quiet version: restricting your attention to the cases that made it through. Why do the restaurants that survive in terrible locations have such good food? Because you aren’t looking at restaurants. You’re looking at survivors.</p>
+<p>So the list of possibilities from earlier gets its fifth entry. When A and B move together, perhaps A causes B, perhaps B causes A, perhaps a common cause drives both, perhaps it’s a fluke — and perhaps the cases were <em>selected</em> in a way that depends on both. It’s the causal cousin of the biased sample. There, selection skewed an average. Here, it invents a relationship.</p>
+<p>Colliders hide inside respectable-sounding arguments. Here’s one you may have heard: <em>the pay gap between men and women shrinks once you compare people in the same occupation, so it isn’t discrimination.</em> Comparing like with like sounds like exactly the right move. Cunningham builds a deliberately simple model to show why it might not be:</p>
+<pre><code>Discrimination → Pay
+Discrimination → Occupation → Pay
+Ability → Occupation
+Ability → Pay</code></pre>
+<p>In this story, discrimination lowers women’s pay in two ways: directly, and by keeping them out of better-paying jobs. Hold occupation fixed and two things go wrong at once. You discard the part of the effect that travels <em>through</em> occupation. (A variable on the path from cause to effect is a <strong>mediator</strong>; fix it and you’ve blocked some of the very effect you set out to measure.) And occupation is also a collider, because ability and discrimination both point into it. So within any one job, the women who got there despite the barrier will on average be more able than the men beside them, and the comparison that looked like-with-like isn’t. In Cunningham’s simulation, where a pay penalty is built in by hand, controlling for occupation makes the penalty appear to <em>reverse</em>.</p>
+<p>Whether the real labor market looks like that model is an empirical question, and no diagram can answer it. What the diagram shows is that “the gap shrinks when you control for occupation” can’t answer it either — not until someone defends a story about what causes what.</p>
+<p>Put the two lessons together and you have the rule these diagrams run on, known as the backdoor criterion. In plain words: <em>to isolate the effect of one thing on another, hold fixed their common causes, and keep your hands off their common effects.</em></p>
+</section>
+<section id="when-you-cant-run-the-experiment" class="level3">
+<h3 class="anchored" data-anchor-id="when-you-cant-run-the-experiment">When you can’t run the experiment</h3>
+<p>Randomizing is the clean solution, and for many of the questions you most want answered it’s off the table. You can’t assign children to grow up poor to see what poverty does. You can’t flip a coin to decide who smokes for forty years. So most of the causal claims you meet — in the news, in policy fights, in health advice — rest on comparing people who ended up in different situations on their own, and then controlling for things.</p>
+<p>Cunningham has a warning about that, and it’s worth having in his words. When we move away from randomization, he writes, “the standards for evidence often drop. That’s backward. Without randomization, we face more uncertainty, so our standards for evidence should rise.”</p>
+<p>What would make such a comparison trustworthy? The hope is that once you hold the right things fixed, who got the treatment is as good as random — unrelated to how people would have fared anyway. That condition is called <strong>unconfoundedness</strong>: every back door closed. It’s a strong assumption, and it can’t be read off the data, because it’s a claim about everything you <em>didn’t</em> measure. It has to be argued for, from knowledge of how the treatment actually got handed out.</p>
+<p>No statistical machinery substitutes for that. The very same calculation is trustworthy when a coin made the assignments and worthless when the sickest patients got the ventilators; in Cunningham’s slogan, “good design trumps analysis.” So the first question to put to any causal claim isn’t <em>how sophisticated was the analysis?</em> It’s <em>how did the treated come to be treated?</em></p>
+<p>His worked example is the <em>Titanic</em>. Did a first-class ticket improve your chance of surviving? First-class cabins were on the upper decks, nearer the lifeboats, so there’s a plausible causal story. But the lifeboats were filled by a rule — women and children first. If first class carried a different mix of women and children than the rest of the ship, then sex and age are tied to both the ticket and the lifeboat:</p>
+<pre><code>First class → Survival
+First class ← Sex → Survival
+First class ← Age → Survival</code></pre>
+<p>Two back doors, both closable: compare women with women, children with children. Now suppose your dataset has two more columns. One records whether a passenger later became famous — and people got written about both for traveling first class and for surviving. The other (Cunningham’s invention) records whether a passenger had packed a thermal swimsuit, which would help in the water but has nothing to do with the ticket.</p>
+<pre><code>First class → Fame ← Survival
+Swimsuit → Survival</code></pre>
+<p>More data, and a strong temptation to control for all of it. Don’t. Fame is a collider: hold it fixed and you manufacture a false relationship between ticket class and survival. The swimsuit is harmless — it isn’t on any route between ticket and survival — and holding it fixed can even sharpen the estimate. The lesson generalizes into a small table worth memorizing:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If the third variable…</th>
+<th>it’s a…</th>
+<th>Hold it fixed?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>causes both the suspected cause and the effect</td>
+<td>confounder</td>
+<td>Yes — that closes a back door</td>
+</tr>
+<tr class="even">
+<td>is caused by both</td>
+<td>collider</td>
+<td>No — that opens one</td>
+</tr>
+<tr class="odd">
+<td>sits on the path from cause to effect</td>
+<td>mediator</td>
+<td>Not if you want the whole effect</td>
+</tr>
+<tr class="even">
+<td>affects only the effect</td>
+<td>neutral variable</td>
+<td>Optional — harmless, sometimes helpful</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that nothing in the numbers tells you which row a variable belongs in. The same column of data is a confounder under one story and a collider under another. That’s why “we controlled for forty variables” should impress you less than it’s meant to. More controls are not more rigor. The right controls are.</p>
+<p>When you can’t draw the whole diagram — which is usually — Cunningham offers some emergency rules, and two of them do most of the work. Hold fixed what came <em>before</em> the treatment and plausibly affects the outcome. Never hold fixed something that came <em>after</em> the treatment, because it may be one of the treatment’s effects. And there’s a check you can run on any comparison, yours or a journalist’s: try it where the cause <em>couldn’t</em> have acted. If your method “finds” that a tutoring program launched in October raised scores on September’s diagnostic test, your method is broken — and it’s exactly as broken when it reports something you were hoping to hear. That’s a <strong>placebo test</strong>, and it is the testability standard from later in this chapter pointed at your own method.</p>
+<p>So, three more questions to carry: <em>Compared to what? What’s the story, arrows and all? How did the treated come to be treated?</em> None of them replaces Mill’s methods or the list of possibilities. They sharpen both. And like every representation in this book, a causal diagram highlights by obscuring. It makes direction and assumptions hard to hide. It says nothing about <em>how much</em> — an arrow means “affects,” not “affects a lot.” And by construction it has no loops; the best it can do is unroll one in time — poverty this year, health next year, poverty the year after. The world, unfortunately, loops constantly.</p>
+</section>
+<section id="causes-live-in-systems" class="level3">
+<h3 class="anchored" data-anchor-id="causes-live-in-systems">Causes live in systems</h3>
+<p>Here’s a complication that the tidy A-causes-B picture obscures, and it matters enough to state plainly, though this is only a first pass at a large field.</p>
+<p>In her book <em>Thinking in Systems</em>, Donella Meadows argues that most of the things we care about — an economy, an ecosystem, a classroom, a body — aren’t chains of causes at all but <em>systems</em>, and systems behave in ways single-arrow causal talk can’t capture. Two of her plain-language tools are worth carrying with you.</p>
+<p>A <strong>stock</strong> is an accumulation — water in a bathtub, money in an account, carbon in the atmosphere, trust in a friendship. <strong>Flows</strong> are what raise and lower it: the faucet and the drain. Much confused argument comes from mistaking a stock for a flow, or vice versa — noticing that the inflow slowed (“we’re adding less carbon than last year”) and concluding the stock is falling, when a smaller inflow still <em>raises</em> the total as long as it outpaces the drain.</p>
+<p>A <strong>feedback loop</strong> is what you get when a stock’s level reaches back and changes its own flows. <em>Balancing</em> loops push toward a target and resist change — a thermostat kicking the furnace on and off, your body sweating to hold its temperature. <em>Reinforcing</em> loops amplify — compound interest, a rumor spreading, a panic feeding on itself. Once you see feedback, the four possibilities from earlier start to look quaint: in a loop, A causes B <em>and</em> B causes A, distal and proximal blur, and asking “which one is the cause?” can be the wrong question. Poverty and poor health each worsen the other; the loop is the cause. This doesn’t throw out anything in this chapter — you still generalize, still run Mill’s methods, still watch for post hoc. It adds a warning: when your causal story is about anything alive or social, expect loops, and be suspicious of any account that has all the arrows pointing one way.</p>
+</section>
+</section>
+<section id="appeal-to-ignorance-when-nothing-is-not-evidence-and-when-it-is" class="level2">
+<h2 class="anchored" data-anchor-id="appeal-to-ignorance-when-nothing-is-not-evidence-and-when-it-is">Appeal to ignorance: when nothing is not evidence — and when it is</h2>
+<p>Every tool so far has worked on evidence you have. One of the most common inductive moves works on evidence you <em>don’t</em> have, and whether it’s a fallacy or perfectly good reasoning turns on a single question.</p>
+<p>After the 2016 election, a claim circulated that there had been massive voter fraud in several states. The evidence offered, when pressed, amounted to: the losing candidate lost there. Set beside it the opposite argument you also heard: <em>there’s no evidence of widespread voter fraud, therefore there wasn’t any.</em> Both are worth thinking about, because one names a fallacy and the other shows its important exception.</p>
+<p>The <strong>appeal to ignorance</strong> takes a <em>lack</em> of evidence as positive proof. “No one has proven ghosts <em>don’t</em> exist, so they do.” “There’s no evidence against my theory, so it stands.” Absence of evidence is treated as evidence of presence (or the reverse). Stated baldly it’s obviously bad: not having found something is not the same as its not being there.</p>
+<p>But — and this is the subtle, important part — absence of evidence sometimes <em>is</em> evidence of absence. The difference is whether you <em>would expect to have found the evidence if the claim were true</em>. If your kitchen had an elephant in it, you’d see the elephant; you don’t; so there’s no elephant — and that’s a perfectly good inference, not a fallacy. The voter-fraud case works the same way, and you can even turn it into a clean deductive argument:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{P1. If there had been widespread fraud, there would be evidence of it.} \\
+&amp;\text{P2. There is no such evidence.} \\
+&amp;\therefore \text{ There was no widespread fraud.}
+\end{aligned}
+\]</span></p>
+<p>That’s valid — it’s the modus tollens you met in <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a> — and it’s <em>strong</em> exactly to the degree that P1 is true: widespread fraud is the kind of thing that would leave traces (many people, many ballots, many chances to get caught), so its absence really does count against it. The appeal to ignorance is a fallacy when the missing evidence <em>wouldn’t be expected even if the claim were true</em> (the absence of proof against ghosts, who are conveniently undetectable), and a legitimate inference when the evidence <em>would</em> be expected (the absence of the elephant, the absence of the fraud). The philosophers’ name for the background idea is <strong>relevant alternatives</strong>: a claim is well supported when you’ve ruled out the alternatives that would actually be in play, not every alternative someone could dream up. You don’t have to rule out that a demon is faking your evidence. You do have to rule out that the wet street came from a street-cleaner rather than rain.</p>
+<p>Notice what the key question is really asking. In the vocabulary of <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a>, it’s about the likelihood ratio: is the silence much more to be expected if the claim is false than if it’s true? For the elephant, overwhelmingly; for undetectable ghosts, not at all, since they leave the same silence either way. And it’s a small contest between stories — an elephant that left no trace, or no elephant — settled by asking which one better accounts for what you see. Run that contest at full size and you have the last of the great inductive moves.</p>
+</section>
+<section id="inference-to-the-best-explanation" class="level2">
+<h2 class="anchored" data-anchor-id="inference-to-the-best-explanation">Inference to the best explanation</h2>
+<p>We’ve saved the most important pattern for last, because it’s the one that ties the whole book together. Most of your real reasoning isn’t a clean generalization or a tidy probability. It’s this: you’ve got a body of evidence, several stories could account for it, and you have to decide which story to believe. Reasoning your way to the best available story is called <strong>inference to the best explanation</strong> (IBE), and it’s the engine under most science, most history, most detective work, and most of your ordinary judgments about why people do what they do.</p>
+<p>The recipe is straightforward, and you should run it explicitly whenever the stakes are high:</p>
+<ol type="1">
+<li><strong>Schematize</strong> the explanation on offer — get clear on what’s being claimed and what evidence it’s meant to cover.</li>
+<li><strong>List serious rivals</strong> — other explanations of the <em>same</em> evidence, and make them the strongest versions you can, not strawmen. (If you genuinely can’t name a rival, use the “dummy” rival that the pattern is just coincidence.)</li>
+<li><strong>Rank</strong> all the explanations, the original alongside the rivals.</li>
+<li><strong>Check</strong> whether the original really comes out on top. If it does, the evidence supports it. If a rival wins, the original was weak all along.</li>
+</ol>
+<p>Everything turns on step 3, which means everything turns on what makes one explanation better than another. And here this book has a single, fixed answer — the one <a href="09-narratives.html" class="quarto-xref"><span>Narratives — how we hold the world</span></a> gave when it asked what makes a <em>story</em> good, with a promise to sharpen it here. Here it is. A better explanation is:</p>
+<ul>
+<li><strong>sufficiently probable</strong> — it doesn’t require improbable coincidences or violate what we already know the base rates to be; its consequences are the kind of thing we’d actually expect to see;</li>
+<li><strong>coherent</strong> — it hangs together and fits with the rest of what we have good reason to believe, forcing us to give up as little as possible of what’s already established;</li>
+<li><strong>testable</strong> — it makes predictions that could, in principle, be checked and could turn out wrong; and</li>
+<li><strong>simple</strong> — it explains the evidence without multiplying entities and special cases beyond need (this is Ockham’s razor: don’t posit more than you have to).</li>
+</ul>
+<p><em>Sufficiently probable, coherent, testable, simple.</em> Those four words are the standard the whole book runs on. A good scientific narrative meets them; so does a good legal narrative, a good historical account, a good explanation of why your friend went quiet. When <a href="09-narratives.html" class="quarto-xref"><span>Narratives — how we hold the world</span></a> said some stories are better than others, <em>this is what “better” meant.</em> The reasoning patterns of this chapter — generalization and causation, with probability running through both — are the strands; IBE is how you decide which woven cable actually holds.</p>
+<section id="testing-an-explanation" class="level3">
+<h3 class="anchored" data-anchor-id="testing-an-explanation">Testing an explanation</h3>
+<p>The “testable” criterion has a precise engine, and it borrows straight from the conditionals you learned in <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\text{P1. If theory } T \text{ were true, then we'd observe } X. \\
+&amp;\text{P2. We do not observe } X. \\
+&amp;\therefore \; T \text{ is false (or needs revision).}
+\end{aligned}
+\]</span></p>
+<p>That’s modus tollens again, doing the work of empirical testing. A theory that forbids nothing — that’s compatible with <em>any</em> observation you could make — isn’t a strong theory, it’s an untestable one, and untestability is a genuine defect. A conspiracy theory that “explains” every possible piece of counter-evidence as part of the conspiracy has bought its coherence by surrendering its testability. It can never be caught being wrong, which sounds like a strength and is actually the disease.</p>
+</section>
+<section id="when-an-explanation-cheats-begging-the-question" class="level3">
+<h3 class="anchored" data-anchor-id="when-an-explanation-cheats-begging-the-question">When an explanation cheats: begging the question</h3>
+<p>An explanation has to earn its support from evidence that stands <em>independently</em> of the thing being explained. When it doesn’t, you get circular reasoning. <strong>Begging the question</strong> is assuming the contested point as a premise: “machines can’t really think — they’re just programmed.” The conclusion (machines can’t think) is smuggled into the premise (they’re “just” programmed, which already assumes the thinking away). A fully <strong>circular argument</strong> is the closed loop where the premise leans on the conclusion and the conclusion leans right back: <em>Why trust science? Because it works. Why think it works? Because it gets at the truth. Why think it gets at the truth? Because it works.</em> Round and round, explaining nothing.</p>
+<p>The voter-fraud claim from earlier was circular in exactly this way: <em>there was fraud (that’s why the votes went the wrong way); how do we know the votes went the wrong way? because of the fraud.</em> The cure is always the same — demand evidence <strong>independent</strong> of the conclusion, evidence that would still be true even if the belief turned out false. Independence is the whole point. If the only support for a belief is the belief itself, you have a belief wearing an argument’s clothes. (Note that begging the question and circularity are <em>informal</em> fallacies: the arguments can be perfectly valid in form. What’s wrong isn’t the logic; it’s that the premises can’t be established without already granting the conclusion.)</p>
+</section>
+<section id="the-web-of-belief-why-no-single-test-decides" class="level3">
+<h3 class="anchored" data-anchor-id="the-web-of-belief-why-no-single-test-decides">The web of belief: why no single test decides</h3>
+<p>Now the deepest point in the chapter, and the reason induction never quite closes. You might imagine that a crucial experiment could cleanly kill a theory — one failed prediction, one dead idea. It almost never works that way, and seeing why changes how you read every scientific and political dispute for the rest of your life.</p>
+<p>Consider a real case from the history of science. Around 1900, two brilliant researchers stared at stained brain tissue and told opposite stories. Camillo Golgi saw a continuous web of fibers and argued the nervous system was one connected network, like the circulatory system — how else, he asked, could signals travel across fibers a meter long without a break? Santiago Ramón y Cajal looked at similar stains and saw discrete cells — <em>neurons</em> — separated by tiny gaps, communicating across them. Same tissue. Same microscopes. Opposite theories. For years the evidence genuinely <strong>underdetermined</strong> the choice: both stories fit what could be seen.</p>
+<p>This is <strong>underdetermination</strong> — the situation where the available evidence is compatible with more than one theory, so evidence alone doesn’t force the answer. It’s not a rare pathology; it’s the normal condition of inquiry, and it’s the second reason (with defeasibility) that inductive conclusions stay open. Cajal turned out to be essentially right, but not because one photograph settled it — because his account, over time, scored better across <em>all four</em> criteria at once, especially coherence (other tissues are made of cells) and testability (his staining made sharper, checkable predictions).</p>
+<p>The reason no single experiment is decisive is that theories don’t face evidence one at a time. They face it as a connected web of belief, the image you met in <a href="09-narratives.html" class="quarto-xref"><span>Narratives — how we hold the world</span></a> and saw extended to values in <a href="10-values.html" class="quarto-xref"><span>Values — what makes things matter</span></a>. What matters here is the web’s shape: the beliefs near the edge exposed to observation, the ones deep in the middle (logic, math, core physics) shielded because so much else depends on them. When a prediction fails, the failure indicts the <em>whole web</em>, not one belief, and you get to choose where to make the repair. (That’s structural rationality’s signature limit from <a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a>, turning up in the lab: the failed prediction tells you <em>that</em> something has to give, never <em>which</em>. Choosing is a substantive question, and the evidence has to answer it.) Maybe the theory is wrong. Or maybe your instrument was miscalibrated, or a background assumption was off, or the sample was contaminated. Any of these could absorb the blow. When astronomers found Uranus wandering off its predicted path, they didn’t throw out Newton’s physics — they conjectured an unseen planet tugging it, and they found Neptune. The web flexed; the core held; the theory was <em>saved</em> by a new posit, and rightly so.</p>
+<p>But that same move is also how bad theories cheat, so you need to tell the honest repair from the dodge. Patching a theory to fit awkward data is an <strong>ad hoc</strong> move — “ad hoc” meaning “to this,” a fix invented just for this problem. An ad hoc move is legitimate when the patch is <em>independently testable</em> (the extra planet had a predicted location; go look — there’s Neptune). It’s a fallacy-in-slow-motion when the patch <em>can’t</em> be tested apart from the theory it rescues (the psychic’s powers “don’t work when skeptics are watching” — a repair rigged so no observation could ever disconfirm it). The difference is testability again, wearing work clothes. Good science flexes the web and exposes the new part to checking. Pseudoscience flexes the web and quietly makes sure the new part can never be caught.</p>
+<p>Hold onto the web-of-belief picture. It comes back when we ask, in later parts of the book, how people who share a world can hold such different pictures of it, and whether every worldview is therefore as good as every other. (Spoiler, cashed out later: no — because some webs are patched with untestable ad hoc moves and others aren’t, and that difference is real.)</p>
+</section>
+<section id="the-explanation-that-wins-by-leaving-things-out" class="level3">
+<h3 class="anchored" data-anchor-id="the-explanation-that-wins-by-leaving-things-out">The explanation that wins by leaving things out</h3>
+<p>Which brings us to the case this chapter has to treat squarely, because the rest of the book leans on it. Consider the reasoning of someone who has concluded that vaccines are dangerous and should be refused. It’s tempting to say they’ve simply made an error, but that’s too quick and it misses the lesson. <em>Given the evidence they’ve actually gathered</em> — a frightening anecdote from a neighbor, a cherry-picked forum, a distrust of institutions that has its own real history — their conclusion can look, from inside, like a reasonable inference to the best explanation. The philosopher’s uncomfortable question is: what exactly makes their explanation <em>worse</em> than the medical consensus, if we can’t just wave the word “science” at them?</p>
+<p>The answer is not that they reasoned invalidly. It’s that their explanation is built by <strong>omission</strong>. It achieves its coherence by leaving out the evidence that doesn’t fit — the enormous, boring, well-sampled body of data showing vaccines to be safe and effective; the collapse of the single fraudulent study that started the scare; the base rates of the diseases prevented. A good explanation has to answer to the <strong>total evidence</strong>, a requirement the philosopher Rudolf Carnap made explicit and Peter Lipton built into the modern account of IBE: you must reason from <em>all</em> the relevant evidence available, not the flattering slice. The anti-vaccine story fails precisely the criteria we just laid out — it isn’t <em>sufficiently probable</em> once the base rates are in, it isn’t <em>coherent</em> with the rest of established biology, and it survives only by quietly <em>refusing to be tested</em> against the data that would sink it. Its defect isn’t that it’s someone’s opinion. Its defect is specific and nameable, and it’s a failure to respond to the reasons you have, not a failure of fit (<a href="08-reasons.html" class="quarto-xref"><span>Responding to reasons — substantive rationality</span></a>). It’s the same defect we saw in the conspiracy theory and the psychic’s dodge: an explanation that stays standing only by not looking at what would knock it down.</p>
+<p>This matters beyond vaccines, which is why the case is worth treating once, carefully, here. It’s the model for how the book will handle the worry — coming in Part V, when we reach analogies and metaphors, and again in Part VI, when we reason together — that if understanding is the aim, then anyone’s understanding is as good as anyone else’s. It isn’t, and this is the reason: some understandings are built to face all the evidence and some are built to dodge it, and that is not a matter of taste.</p>
+</section>
+<section id="how-sure-should-you-be-explanation-and-risk" class="level3">
+<h3 class="anchored" data-anchor-id="how-sure-should-you-be-explanation-and-risk">How sure should you be? Explanation and risk</h3>
+<p>Two threads from your style profile close this chapter, because IBE is where they come home.</p>
+<p>The first is <strong>bold versus cautious</strong> — how much epistemic risk you’ll take. When the evidence underdetermines the choice, <em>how strong a claim will you stake on it?</em> The bold thinker commits, states the strong version, and dares the evidence to prove them wrong; the cautious thinker hedges and waits for more strands. Neither is simply right, and — this is the part that turns out to matter enormously — the choice isn’t purely a question of evidence. You met Heather Douglas’s argument in <a href="10-values.html" class="quarto-xref"><span>Values — what makes things matter</span></a>: deciding how much evidence is <em>enough</em> before you’ll assert something is partly a question of <em>values</em>, of what it would cost to be wrong in each direction. A radiologist reading an ambiguous scan and a physicist reporting a new particle face the same evidential gap and should, reasonably, demand different amounts of proof, because the costs of a false positive and a false negative are wildly different in the two cases. That’s inductive risk, and now you can see exactly where it lives: at the end of every pattern in this chapter, in the judgment that the cable is thick enough to hang a conclusion on. “How sure should I be?” is not always a question the evidence alone can answer.</p>
+<p>The second is <strong>mechanism versus pattern</strong>, and IBE is where you feel the pull. When you rank explanations, what makes one feel <em>satisfying</em> to you — that it reveals the hidden machinery, or that it captures a robust regularity you can predict with? Some of the best explanations in science give you a mechanism (how the virus enters the cell). Some give you only a pattern so reliable you’d be foolish to ignore it (this drug reduces mortality, mechanism still murky). A good reasoner can be satisfied by either when either is what the evidence supports — and can notice when their <em>temperament</em> is quietly demanding a kind of explanation the situation can’t yet give.</p>
+</section>
+<section id="the-same-evidence-more-than-one-good-story" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-evidence-more-than-one-good-story">The same evidence, more than one good story</h3>
+<p>One last idea keeps IBE honest and keeps it from collapsing into “there’s one right answer and I have it.” Sometimes two explanations that look like rivals aren’t really competing — they’re answering different questions, or looking at the same thing from different legitimate angles. The philosopher of science Michela Massimi calls this <em>perspectivism</em>: our best knowledge is always from a perspective, and more than one perspective can be accurate at once.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> A physicist’s account of why the water boiled (molecular kinetic energy) and a cook’s account (I turned the burner on) don’t compete; they’re pitched at different levels and both are true. <strong>Explanatory pluralism</strong> — the view that a single phenomenon can have several good explanations, aimed at different purposes — isn’t a retreat from the four criteria. It’s a reminder to ask, before you rank explanations as rivals, whether they’re even answering the same question. Two accounts that pass all four criteria at different levels aren’t a problem to be solved. They’re two true things.</p>
+</section>
+</section>
+<section id="where-this-leaves-you" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-leaves-you">Where this leaves you</h2>
+<p>Deduction gave you guarantees you can rarely get. Induction gives you something you can use everywhere: a disciplined way to be <em>reasonably</em> confident, and to say exactly how confident, and to change your mind when the evidence changes. You generalize from samples — and check whether the sample was any good. You argue from correlation to cause — and rule out the reversal, the common cause, the fluke, and the selection effect before you do, asking each time <em>compared to what?</em> and <em>how did the treated come to be treated?</em> You bring the probability of <a href="07-probability.html" class="quarto-xref"><span>Probability — reasoning with the odds</span></a> along — and never forget the base rate. You count silence as evidence only when you’d have expected to hear something. And when the evidence admits more than one story, you infer the best explanation — the one that’s sufficiently probable, coherent, testable, and simple, and that faces <em>all</em> the evidence instead of the flattering part.</p>
+<p>That last standard is the one to carry out of here. It’s the same standard <a href="09-narratives.html" class="quarto-xref"><span>Narratives — how we hold the world</span></a> set for stories, and it’s the standard the rest of the book will hold every worldview to. Part V turns to a different way of extending an understanding — not by testing it against evidence, but by seeing one thing <em>as</em> another. Like induction, it will need both kinds of rationality. Its close relative, metaphor, turns out to have been working inside your narratives all along (<a href="12-analogies-metaphors.html" class="quarto-xref"><span>Analogies and metaphors</span></a>). For now: you’ve learned to reason under risk, which is to say, you’ve learned to reason about the actual world.</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>Matthew J. Van Cleave, <em>Introduction to Logic and Critical Thinking</em> — the strength/cogency vocabulary used throughout this chapter.</li>
+<li>Jeffery L. Johnson, <em>Inferring and Explaining</em> (Portland State University Library, 2019; open access, CC BY), chapters 5–6 — the assigned treatment of inference to the best explanation.</li>
+<li>Charles S. Peirce, “Some Consequences of Four Incapacities” (1868), in <em>The Essential Peirce</em>, vol.&nbsp;1 — the chain-and-cable image.</li>
+<li>David Hume, <em>An Enquiry Concerning Human Understanding</em> (1748) — the problem of induction (projecting the future from the past).</li>
+<li>John Stuart Mill, <em>A System of Logic</em> (1843) — the methods of agreement, difference, joint method, concomitant variation, and residues.</li>
+<li>J.L. Mackie, “Causes and Conditions,” <em>American Philosophical Quarterly</em> (1965) — the INUS account of causation. [VERIFY]</li>
+<li>Scott Cunningham, <em>Causal Inference: The Mixtape</em> (Yale University Press, 2021); the second edition, <em>Causal Inference: The Remix</em>, is free to read at <a href="https://mixtape.scunning.com">mixtape.scunning.com</a>. The sections on counterfactuals, causal diagrams, and experiments you can’t run follow his §3.2 (potential outcomes), chapter 4 (directed acyclic graphs), and §§5.1–5.2 (unconfoundedness; confounders, covariates, and colliders), with the ventilator and rudder examples from §3.1. Section numbers are the online second edition’s as read in December 2026. [VERIFY: print details of the second edition; its online text was still marked a work in progress, so numbering and wording may shift.]</li>
+<li>Judea Pearl, <em>Causality</em>, 2nd ed.&nbsp;(Cambridge University Press, 2009), and Judea Pearl, Madelyn Glymour, and Nicholas P. Jewell, <em>Causal Inference in Statistics: A Primer</em> (Wiley, 2016) — causal diagrams and the backdoor criterion at the source; the primer is the gentler of the two.</li>
+<li>Donald Rubin, “Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies,” <em>Journal of Educational Psychology</em> 66 (1974): 688–701, and Paul Holland, “Statistics and Causal Inference,” <em>Journal of the American Statistical Association</em> 81 (1986): 945–60 — potential outcomes and the “fundamental problem of causal inference.”</li>
+<li>David Lewis, “Causation,” <em>The Journal of Philosophy</em> 70 (1973): 556–67 — causes as difference-makers, the philosophical root of the counterfactual approach.</li>
+<li>Peter Lipton, <em>Inference to the Best Explanation</em>, 2nd ed.&nbsp;(Routledge, 2004), and Rudolf Carnap on the requirement of total evidence — the total-evidence standard for IBE. [VERIFY]</li>
+<li>Michela Massimi, “Perspectivism,” in Juha Saatsi (ed.), <em>The Routledge Handbook of Scientific Realism</em> (Routledge, 2017), pp.&nbsp;164–175 — explanatory pluralism.</li>
+<li>Heather Douglas, “Rejecting the Value-Free Ideal of Science” — inductive risk (see <a href="10-values.html" class="quarto-xref"><span>Values — what makes things matter</span></a>).</li>
+<li>Donella H. Meadows, <em>Thinking in Systems: A Primer</em> (Chelsea Green, 2008) — stocks, flows, and feedback loops. Cited here for thinking about causal systems.</li>
+<li>Julian Baggini and Peter S. Fosl, <em>The Philosopher’s Toolkit: A Compendium of Philosophical Concepts and Methods</em>, 2nd ed.&nbsp;(Wiley-Blackwell, 2010) — theory-choice criteria.</li>
+<li>Jerome E. Bickenbach and Jacqueline M. Davies, <em>Good Reasons for Better Arguments: An Introduction to the Skills and Values of Critical Thinking</em> (Broadview Press, 1996), ch.&nbsp;4 — evaluating arguments by acceptability, relevance, and sufficiency; this book’s treatment of theory-choice criteria and appeals to authority also draws on this chapter. [VERIFY: year (1996 on the publisher’s site, 1997 in some catalogs) and whether the appeal-to-authority material is in ch.&nbsp;4 or ch.&nbsp;5]</li>
+<li>Tyler Vigen, <em>Spurious Correlations</em> (tylervigen.com) — a gallery of correlations that cause nothing.</li>
+</ul>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>In the notation you’ll meet if you read further, a person’s two potential outcomes are written <em>Y</em>¹ (with the treatment) and <em>Y</em>⁰ (without). The idea goes back to Jerzy Neyman in 1923 and was developed by Donald Rubin; the phrase “fundamental problem of causal inference” is Paul Holland’s. This section and the next two follow Scott Cunningham’s presentation, and the quotations from him are from the online edition of his textbook — see the sources.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The technical name is <em>directed acyclic graph</em>, or DAG — “directed” because every arrow points one way, “acyclic” because you can’t follow the arrows in a circle back to where you started. They are most closely associated with the computer scientist Judea Pearl.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Michela Massimi, “Perspectivism,” in Juha Saatsi (ed.), <em>The Routledge Handbook of Scientific Realism</em> (Routledge, 2017), pp.&nbsp;164–175.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cslassiter\.github\.io\/reasoning-textbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../exercises/10-values-exercises.html" class="pagination-link" aria-label="Exercises: Values — what makes things matter">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Exercises: Values — what makes things matter</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../exercises/11-induction-exercises.html" class="pagination-link" aria-label="Exercises: Reasoning under risk — induction">
+        <span class="nav-page-text">Exercises: Reasoning under risk — induction</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Charles Lassiter · Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

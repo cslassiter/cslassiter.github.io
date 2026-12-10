@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The anatomy of arguments – Reasoning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../exercises/03-argument-basics-exercises.html" rel="next">
+<link href="../exercises/02-argument-styles-exercises.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-understanding.html">Part I — Understanding: what reasoning is for</a></li><li class="breadcrumb-item"><a href="../chapters/03-argument-basics.html"><span class="chapter-title">The anatomy of arguments</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Reasoning</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/cslassiter" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding: what reasoning is for</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-understanding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/01-understanding-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-argument-styles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/02-argument-styles-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-argument-basics.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/03-argument-basics-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-language-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Saying what you mean — language tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/04-language-tools-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Saying what you mean — language tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Structural rationality: making beliefs fit together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-two-rationalities.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/05-two-rationalities-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-deduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/06-deduction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-probability.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/07-probability-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Substantive rationality: responding to reasons</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reasons.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/08-reasons-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-narratives.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/09-narratives-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Values — what makes things matter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/10-values-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Values — what makes things matter</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Induction: reasoning under risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-induction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning under risk — induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/11-induction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning under risk — induction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Analogies and metaphors: reasoning by likeness</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-analogies-metaphors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analogies and metaphors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/12-analogies-metaphors-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Analogies and metaphors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Reasoning together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-reasoning-together.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/13-reasoning-together-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Coda</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-coda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Coda: pulling it together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/14-coda-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Coda — pulling it together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fallacies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fallacy index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Symbols and notation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/argument-forms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Argument forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#from-story-to-argument" id="toc-from-story-to-argument" class="nav-link active" data-scroll-target="#from-story-to-argument">From story to argument</a></li>
+  <li><a href="#what-an-argument-is-and-what-it-isnt" id="toc-what-an-argument-is-and-what-it-isnt" class="nav-link" data-scroll-target="#what-an-argument-is-and-what-it-isnt">What an argument is — and what it isn’t</a></li>
+  <li><a href="#arguments-versus-explanations" id="toc-arguments-versus-explanations" class="nav-link" data-scroll-target="#arguments-versus-explanations">Arguments versus explanations</a></li>
+  <li><a href="#finding-the-conclusion" id="toc-finding-the-conclusion" class="nav-link" data-scroll-target="#finding-the-conclusion">Finding the conclusion</a></li>
+  <li><a href="#standard-form" id="toc-standard-form" class="nav-link" data-scroll-target="#standard-form">Standard form</a></li>
+  <li><a href="#the-premises-nobody-says-out-loud" id="toc-the-premises-nobody-says-out-loud" class="nav-link" data-scroll-target="#the-premises-nobody-says-out-loud">The premises nobody says out loud</a></li>
+  <li><a href="#mapping-arguments" id="toc-mapping-arguments" class="nav-link" data-scroll-target="#mapping-arguments">Mapping arguments</a></li>
+  <li><a href="#which-premises-deserve-to-be-granted" id="toc-which-premises-deserve-to-be-granted" class="nav-link" data-scroll-target="#which-premises-deserve-to-be-granted">Which premises deserve to be granted?</a></li>
+  <li><a href="#defeaters-reasons-to-doubt" id="toc-defeaters-reasons-to-doubt" class="nav-link" data-scroll-target="#defeaters-reasons-to-doubt">Defeaters: reasons to doubt</a></li>
+  <li><a href="#the-toolkit-in-hand" id="toc-the-toolkit-in-hand" class="nav-link" data-scroll-target="#the-toolkit-in-hand">The toolkit, in hand</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-understanding.html">Part I — Understanding: what reasoning is for</a></li><li class="breadcrumb-item"><a href="../chapters/03-argument-basics.html"><span class="chapter-title">The anatomy of arguments</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-argument-basics" class="quarto-section-identifier"><span class="chapter-title">The anatomy of arguments</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>There’s an old Monty Python sketch in which a man walks into an office and pays for a five-minute argument.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The professional across the desk provides one — or thinks he does. Whatever the customer says, the professional says the opposite. <em>No it isn’t. Yes it is. No it isn’t.</em> Eventually the customer loses patience: this isn’t an argument, it’s just contradiction. An argument is a connected series of statements meant to establish a definite claim. “No it isn’t,” says the professional.</p>
+<p>The customer is right, and the sketch is funny because everyone in the room knows he’s right. Contradiction isn’t argument. Neither is the thing the word “argument” usually means in English — the raised-voices, door-slamming thing you have with a sibling. In this book, an <strong>argument</strong> is a set of statements in which some of them — the <strong>premises</strong> — are offered as reasons for another one — the <strong>conclusion</strong>. That’s it. No shouting required; in fact shouting is usually a sign the arguing has stopped.</p>
+<p>This chapter is the anatomy lesson for everything that follows it. By the end of it you’ll be able to spot an argument in the wild, tell it apart from its nearest look-alike, take it apart, lay the parts on the table, and notice which parts are missing. It’s the least glamorous chapter in the book and possibly the most useful.</p>
+<section id="from-story-to-argument" class="level2">
+<h2 class="anchored" data-anchor-id="from-story-to-argument">From story to argument</h2>
+<p>First, though, a word about why arguments didn’t come first — because arguments are not where this book started, and that was deliberate.</p>
+<p>Back in <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a>, the book made a claim about you: your take on the world came mostly not from arguments but from narratives, the stories underneath your beliefs and commitments. You didn’t reason your way into your picture of how landlords behave, what politicians are like, or why your team keeps losing — you absorbed stories, and the stories quietly organize what you notice and expect. (How they do it, and what separates a good story from a bad one, is the business of <a href="09-narratives.html" class="quarto-xref"><span>Narratives — how we hold the world</span></a>, in Part III; the rough idea is all you need here.) Stories move fast. That’s their power. A good story delivers its conclusion whole, before you’ve had a chance to inspect the parts — which is the narrative style’s strength and its shadow from <a href="02-argument-styles.html" class="quarto-xref"><span>Knowing your voice — argument styles</span></a>, in a single move.</p>
+<p>An argument is what a story looks like when you slow it down and show your work. Take a belief a narrative handed you — <em>never trust a landlord</em>, say — and slow it down: what exactly am I claiming? What am I relying on when I claim it? Do those things actually support it? The moment you can answer, you have premises and a conclusion: an argument. Nothing about the story has been betrayed. It’s been <em>opened up</em>, the way a watchmaker opens a watch — not to destroy it, but to see whether it works.</p>
+<p>That slowing-down is what the rest of the book is built on, so here’s the plan. This chapter and the next finish Part I’s kit: the anatomy of arguments here, and then getting the words straight, because stories are made of words and words wobble (<a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a>). After that, the book puts two questions to whatever an argument lays bare. Part II asks whether your beliefs <em>fit together</em>: deduction shows what a story strictly commits you to, and probability shows how degrees of confidence have to hang together. Part III asks whether your beliefs <em>respond to the reasons you have</em> — and how your narratives and values shape which considerations count as reasons at all. Then come the patterns that need both questions answered at once. Induction, in Part IV: how does the story hold up against new cases? Analogies and metaphors, in Part V: how do stories stretch to cover new ground, and when does the stretching tear? Part VI takes all of it into conversation with other people. This chapter is the shared anatomy underneath every one of those instruments — what arguments are made of, no matter which instrument you’re holding.</p>
+</section>
+<section id="what-an-argument-is-and-what-it-isnt" class="level2">
+<h2 class="anchored" data-anchor-id="what-an-argument-is-and-what-it-isnt">What an argument is — and what it isn’t</h2>
+<p>Here’s the working definition again, because nearly everything else in the book is grounded in it: an argument is a conclusion supported by premises. The aim of an argument is to show that some claim is true — or, more carefully, to give reasons strong enough that any reasonable person would grant the conclusion. We need the more careful version because we often argue about things nobody can flatly verify: whether the policy will work, whether the defendant is guilty, whether you should take the job. In those cases “showing it’s true” is off the menu, but “giving reasons a reasonable person would accept” is still very much on it.</p>
+<p>Notice what fails this definition.</p>
+<p>A <em>fight</em> fails it. Two people repeating their positions at increasing volume are exchanging conclusions, not reasons.</p>
+<p>A <em>mere assertion</em> fails it. “Student evaluations are biased” — okay: is that a conclusion you’re going to support, or just a thing you said? Saying it again, or saying it louder, or saying it with a link attached, adds no premises.</p>
+<p>And <em>mere contradiction</em> fails it, which is the whole joke of the Argument Clinic. Denying a claim is not giving a reason against it, any more than asserting it is giving a reason for it.</p>
+<p>One more piece of anatomy before we go on. Premises and conclusions have to be <strong>statements</strong> — sentences that are true or false. Grammar gives us several kinds of sentence: declaratives convey information; exclamations vent feeling; imperatives give orders; interrogatives ask questions; performatives <em>do</em> things in the saying (“I promise,” “I resign”). Only declaratives are true or false, so only declaratives can serve as premises or conclusions.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> “Shut the door” can’t support a conclusion; there’s nothing about it to be right or wrong about. Watch out, though: questions and commands often carry a statement in their luggage. “Do you really want to be the kind of person who ignores this?” is grammatically a question and functionally a premise. When in doubt, ask what statement the sentence is smuggling, and evaluate that.</p>
+<p>Which brings us to the single most useful question in this chapter, the one to ask of any passage, speech, post, or uncle: <em>what is this person trying to convince me of?</em> If there’s an answer, that answer is the conclusion, and you can go looking for the reasons offered on its behalf. If there’s honestly no answer — if nothing is being urged on you — then there’s no argument, and that’s fine. Not all talk is argument. Some talk is description, some is comfort, some is art, some is just being together out loud. The skill is telling which situation you’re in.</p>
+</section>
+<section id="arguments-versus-explanations" class="level2">
+<h2 class="anchored" data-anchor-id="arguments-versus-explanations">Arguments versus explanations</h2>
+<p>Now for the look-alike, and it’s a convincing one.</p>
+<p>In early 2023 it emerged that both President Biden and former President Trump had kept classified documents at their homes. “Why did that happen?” is a perfectly good question, and the answers people gave — sloppy staff work during transitions, the sheer volume of paper that flows through a White House — have a familiar shape: one claim supported by others. Structurally, that’s just what an argument looks like. But nobody offering those answers was trying to convince you <em>that</em> the documents were there. That part was settled, photographed, and on the news. They were trying to account for <em>why</em>.</p>
+<p>That’s an <strong>explanation</strong>: an answer to a why-question, in which the settled fact — the <strong>explanandum</strong>, a term you met back in <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a> — is accounted for by the <strong>explanans</strong>, the claims doing the explaining. Arguments and explanations are near twins: both have one claim drawing rational support from others. The difference is in what’s up for grabs. In an argument, the premises are the given part and the conclusion is up for grabs — that’s why you’re arguing. In an explanation, it’s reversed: the explanandum is given, and the explanans is up for grabs — that’s what you’re investigating.</p>
+<p>The twins are hard to tell apart because English dresses them identically. Consider the all-purpose sentence form <em>Y because X</em>:</p>
+<ul>
+<li>“The South lost the Civil War because it lacked the financial resources to keep fighting.”</li>
+<li>“Middle-class Americans are struggling because the cost of living has risen while wages have stayed flat.”</li>
+<li>“Student evaluations can’t be used in promotion decisions because they’re biased against women.”</li>
+</ul>
+<p>Same grammar, three different jobs. Nobody disputes that the South lost; the first sentence explains a settled fact. The second could go either way, depending on the audience: to someone who already sees the struggle, it explains; to a skeptic, it argues. The third is almost certainly an argument — “student evaluations can’t be used in promotion decisions” is exactly the kind of contested claim people need convincing of. The test is the question from the last section: is Y something the speaker is trying to establish, or is Y common ground and the action is all in X? Ask it every time. “Because” won’t tell you; you have to look at what’s in dispute.</p>
+<p>There’s something else worth noticing inside every <em>Y because X</em> sentence, whichever job it’s doing: a hidden general claim connecting X to Y. “The South lost because it lacked financial resources” leans on something like <em>you need sufficient financial resources to win a war of that kind</em>. “Middle-class Americans are struggling because costs rose and wages didn’t” leans on <em>when costs rise and wages don’t, households come under pressure</em>. These working theories usually go unsaid, and they’re where most of the action is — dispute the working theory and the whole sentence wobbles, even if X is perfectly true. Slowing sentences down until their hidden connectors become visible is a skill we’ll sharpen for the rest of the book; there’s even a tidy logical pattern hiding in every because-sentence, which we’ll meet properly in the deduction chapter.</p>
+<p>One caveat before we move on, and it’s a serious one. The explanandum is given — but the <em>description</em> of it may be loaded, and a bad description can steer an entire inquiry. Suppose a detective opens a case file asking “why was Jones murdered?” If Jones actually died by accident, every hour spent answering the why-question is spent inside a mistake — the question itself prejudged what happened. Descriptions, like every representation in this book, highlight some features and obscure others, and “murdered” highlights an assailant who may not exist. The same goes for arguments: a premise you took as given — <em>I saw a bird</em> — can turn out to be wrong. “Given” means <em>treated</em> as settled, not <em>guaranteed</em> to be true. Keep the receipt.</p>
+</section>
+<section id="finding-the-conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="finding-the-conclusion">Finding the conclusion</h2>
+<p>So a passage is in front of you and you suspect an argument is in it somewhere. Where do you start? With the conclusion — always. Premises only make sense relative to what they’re supposed to support, so until you’ve found the conclusion you don’t know what job anything else is doing.</p>
+<p>Happily, arguers often flag their structure with <strong>indicator words</strong> — terms that signal a premise or a conclusion is coming:</p>
+<ul>
+<li><strong>Conclusion indicators:</strong> <em>therefore, so, thus, hence, it follows that, which shows that, consequently.</em></li>
+<li><strong>Premise indicators:</strong> <em>since, because, for, given that, after all, seeing that.</em></li>
+</ul>
+<p>Indicators are good for two things. Reading, obviously: they’re signposts. But also writing — when you build your own arguments, indicators are how you tell your reader what’s evidence and what’s the point. Knowing <em>what counts as evidence for what</em> is one of the harder skills in reasoning, and indicator words are the training wheels for it. Use them generously in your own prose until the structure comes naturally; your readers will thank you.</p>
+<p>Two cautions. First, the indicators are not magic. “Since” often just marks time (“since March, the store’s been empty”), and “because,” as we’ve just seen at length, is shared property between arguments and explanations. Second, plenty of real arguments arrive with no indicators at all. For those, three tricks:</p>
+<ol type="1">
+<li><strong>Look for the most controversial claim.</strong> Arguers spend their premises on the claim that needs the support; the contested claim is nearly always the conclusion.</li>
+<li><strong>Ask what the author wants you to take away.</strong> Not the most interesting sentence — the one the passage is <em>for</em>.</li>
+<li><strong>Run the “therefore” test.</strong> Put “therefore” in front of your candidate conclusion and read the passage again. If it clicks, you’ve found it; if it clunks, keep looking.</li>
+</ol>
+<p>The reverse experiment is instructive too: take a decent argument and deliberately move its indicators to the wrong places — put a “therefore” in front of a premise. Read it aloud. It feels like walking in shoes on the wrong feet, and the feeling is data: you already have more sense of argumentative structure than you think. The exercises will make you do this on purpose.</p>
+</section>
+<section id="standard-form" class="level2">
+<h2 class="anchored" data-anchor-id="standard-form">Standard form</h2>
+<p>Once you’ve found the parts, you need somewhere to put them. The book’s convention — used from here to the last page — is <strong>standard form</strong>: the premises written out as numbered statements P1, P2, and so on, with the conclusion last, marked C and flagged with ∴, the therefore-sign.</p>
+<p>Here’s an argument in the wild:</p>
+<blockquote class="blockquote">
+<p>Look, if funding art education will improve how students do in school generally, then we should increase it. And the research says it will. So art funding in elementary schools should be increased.</p>
+</blockquote>
+<p>And here it is in standard form:</p>
+<p>P1. If funding art education will increase student performance in school, then art funding should be increased.</p>
+<p>P2. Funding art education will increase student performance in school.</p>
+<p>∴ C. Art funding in elementary schools should be increased.</p>
+<p>Nothing has been added; the fog has been removed. Standard form is the argument with its jacket off — you can see exactly what’s being relied on (two premises, one of them an if–then claim, one a factual claim about research) and exactly what’s being claimed. If you want to resist the conclusion, you now know your only honest options: deny P1, deny P2, or show that the conclusion doesn’t follow from them. That narrowing of options is the entire point.</p>
+<p>The discipline of standard form is captured in a rule you’ll apply constantly in the exercises: <strong>all and only</strong>. All the premises — including, as the next section shows, the ones nobody said out loud — and <em>only</em> the premises. Real arguments come wrapped in packaging: background information, asides, throat-clearing, color commentary, restatements. (“Look,” in the passage above, is packaging. So is the gesture at “the research.”) The packaging isn’t dishonest; it’s how humans talk. But it goes in the recycling, not in the standard form. When you reconstruct someone’s argument and find yourself copying whole sentences of scene-setting, stop and ask of each one: is the conclusion <em>leaning</em> on this? If you could delete it and the support would be unchanged, it’s not a premise.</p>
+<p>One more example, because this one has a secret we’ll need in a moment:</p>
+<p>P1. Student evaluations are biased against women.</p>
+<p>P2. Measures biased against women shouldn’t be used in promotion decisions.</p>
+<p>∴ C. Student evaluations shouldn’t be used in promotion decisions.</p>
+<p>Tidy. Except that’s not what anyone actually says. What people say is the one-liner from earlier: “student evaluations can’t be used for promotion because they’re biased against women.” One premise, one conclusion — and P2 is nowhere in sight. Where did it go?</p>
+</section>
+<section id="the-premises-nobody-says-out-loud" class="level2">
+<h2 class="anchored" data-anchor-id="the-premises-nobody-says-out-loud">The premises nobody says out loud</h2>
+<p>Nowhere. It was never spoken. Most real arguments leave premises unstated, and there’s a name for the result: an <strong>enthymeme</strong> is an argument with one or more premises (or occasionally the conclusion itself) left implicit. This isn’t a defect of lazy arguers; it’s how all of us talk, all the time. We reason at conversational speed, against a background of assumptions we share with our audience, and spelling everything out would be unbearable. (“It’s raining, so take an umbrella.” Unstated: umbrellas keep rain off, you’d rather stay dry, the umbrella is not decorative…) There’s a deeper reason, hinted at in <a href="01-understanding.html" class="quarto-xref"><span>Understanding as the aim</span></a> and developed in <a href="09-narratives.html" class="quarto-xref"><span>Narratives — how we hold the world</span></a>: the background is <em>narrative</em>. The premises we skip are the ones our stories have made invisible — which is exactly why learning to recover them matters. An unstated premise is often the most revealing thing about an argument, because it’s the thing the arguer didn’t think anyone would question.</p>
+<p>The book’s convention: when you supply an unstated premise in a reconstruction, wrap it in square brackets, so everyone can see which parts came from the arguer and which parts came from you.</p>
+<p>Watch it work. Here’s a one-liner about immigration policy:</p>
+<blockquote class="blockquote">
+<p>Border walls won’t decrease illegal immigration, because most immigrants who are here illegally entered the country legally in the first place.</p>
+</blockquote>
+<p>Standard form, with the missing part recovered:</p>
+<p>P1. Most immigrants who are in the country illegally entered legally (and overstayed).</p>
+<p>P2. [A border wall only affects people who cross the border unlawfully in the first place.]</p>
+<p>∴ C. Border walls won’t do much to decrease illegal immigration.</p>
+<p>P2 is doing enormous work — it’s the bridge from the statistic to the conclusion — and the arguer never said it. Once it’s visible, the argument can be engaged honestly: is P1 actually true? Does P2 hold? Before the reconstruction, all anyone could do was trade slogans.</p>
+<p>Now, the delicate question: when an argument is missing a premise, <em>which</em> premise do you write in the brackets? You could always make the argument collapse by supplying something stupid. Resist. The rule — one of the most important in the book — is the <strong>principle of charity</strong>: supply the premise that makes the argument as strong as it can reasonably be, the version its author would recognize and accept.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Charity isn’t niceness, and it isn’t a favor to the other side. It’s self-interest, properly understood: if you defeat the weak version of a view, you’ve learned nothing — the strong version is still out there, unbothered. Only by building your opponent’s best argument do you find out whether <em>you</em> should change your mind. Charity gets a fuller treatment in Part VI (<a href="13-reasoning-together.html" class="quarto-xref"><span>Reasoning together</span></a>), when we take up reasoning with other people in earnest; for now, the working rule is simply: fill the gaps the way a friendly, competent defender of the argument would fill them.</p>
+</section>
+<section id="mapping-arguments" class="level2">
+<h2 class="anchored" data-anchor-id="mapping-arguments">Mapping arguments</h2>
+<p>Standard form lays out the parts. It doesn’t yet show the <em>wiring</em> — how the premises connect to the conclusion and to each other. For that we draw maps.</p>
+<p>There are three basic wiring patterns. The <strong>simple</strong> structure is one premise supporting one conclusion:</p>
+<pre><code>P1
+ ↓
+ C</code></pre>
+<p>The <strong>joint</strong> structure is two or more premises supporting the conclusion <em>together</em>, like the poles of a tent — remove one and the whole thing comes down:</p>
+<pre><code>P1 + P2
+   ↓
+   C</code></pre>
+<p>The art-funding argument is joint: the if–then premise without the factual premise supports nothing, and vice versa. Each needs the other to reach C.</p>
+<p>The <strong>independent</strong> structure is two or more premises supporting the conclusion <em>separately</em>, like ropes each tied to the same load — cut one and the others still hold:</p>
+<pre><code>P1      P2
+  ↘    ↙
+    C</code></pre>
+<p>“You shouldn’t buy that car: it’s rusted through, and also you can’t afford it.” Either premise alone gets you to the conclusion; together they overdetermine it.</p>
+<p>How do you tell joint from independent? Ask of each premise: <em>could I still reach the conclusion without it?</em> If deleting a premise strands the others, the support was joint. If the remaining premises still carry the conclusion on their own, the support was independent. This little test matters enormously for evaluation later: to break a joint argument you only need to snap one premise; to break an independent one you have to cut every rope.</p>
+<p>One more piece and the toolkit is complete. Sometimes a premise is itself the conclusion of a further argument — the arguer proves a stepping-stone, then steps on it. An argument whose conclusion serves as a premise in a bigger argument is a <strong>subargument</strong>, and arguments built this way are called complex. Nearly everything interesting — an op-ed, a closing statement, a philosophy paper — is complex: one main argument with subarguments feeding its premises.</p>
+<p>Let’s map a famous one. It’s centuries old, it’s still argued about today, and your instructor did not pick it because it’s safe: the problem of evil, an argument that the existence of a certain kind of God is incompatible with the world we observe.</p>
+<p>P1. If God exists, then God is all-powerful, all-knowing, and perfectly good.</p>
+<p>P2. A being that is all-powerful, all-knowing, and perfectly good would prevent any evil it could prevent — which, for such a being, is all of it.</p>
+<p>P3. Evil exists.</p>
+<p>∴ C. God, so described, does not exist.</p>
+<p>The support is joint — the premises are tent-poles; no one of them reaches C alone. And each pole can be given its own supporting argument. Take P3. Someone might defend it like this:</p>
+<p>P3a. The world contains suffering that serves no purpose anyone can discover — children with terminal cancers, animals burned in forest fires no human ever knew about.</p>
+<p>P3b. [Suffering that serves no purpose is evil.]</p>
+<p>∴ P3. Evil exists.</p>
+<p>Now the map shows a two-story building:</p>
+<pre><code>P3a + P3b
+    ↓
+P1 + P2 + P3
+      ↓
+      C</code></pre>
+<p>Look at what the map buys you. Mapping this argument doesn’t settle it — people of great intelligence and good faith have stood on both sides of it for centuries, and a diagram won’t relocate them. What the map does is show you <em>exactly where the action is</em>. If you want to resist C, you now know your options by address: challenge P1’s description of God, or P2’s claim about what goodness requires, or descend a story and challenge P3a or the bracketed P3b. Historically, most responses have gone after P2 — arguing that a good being might permit some evil for the sake of goods that can’t exist without it. Whether that works is a question for another course. That you can now <em>find</em> the load-bearing wall is a skill for every course.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Try it in the wild: take the last opinion piece you read and map it. One main conclusion, probably a joint main argument, at least one subargument. If you can’t find the main conclusion, run the tricks from earlier — most controversial claim, therefore-test. If the map won’t draw, that itself is information about the piece.</p>
+</div>
+</div>
+<p>Two payoffs of mapping, then. Reading, it exposes the structure of other people’s arguments — including the suppressed premises, which get bracketed right into the map. Writing, it works in reverse: identify your core argument first, then work backwards, asking of each premise <em>will my reader grant this, or does it need a subargument of its own?</em> Build until every premise is either granted or supported. That’s how one-page arguments become term papers, and it beats the usual method of typing and hoping.</p>
+<p>(A question students always ask: in what <em>order</em> should premises go on the page? There’s no trick. It has to sound right, and you develop the ear the way you develop any ear — by exposure. How do you get really good at ordering premises? Read.)</p>
+</section>
+<section id="which-premises-deserve-to-be-granted" class="level2">
+<h2 class="anchored" data-anchor-id="which-premises-deserve-to-be-granted">Which premises deserve to be granted?</h2>
+<p>Everything so far has been about structure. But an argument is a machine that runs on inputs, and a beautifully wired argument fed garbage premises produces confident garbage. So: what makes a premise worth granting?</p>
+<p>The short answer: a premise is <strong>plausible</strong> when the facts it states are widely accepted or it comes from a trustworthy source. And the crucial corollary: <em>a premise that isn’t plausible needs an argument of its own</em> — a subargument, exactly the machinery from the last section. Plausibility is audience-relative in practice: what a room of economists will grant, a room of first-years may not, and vice versa. Writing well means gauging which of your premises your actual readers will nod through and which they’ll balk at, and spending your subarguments on the balks.</p>
+<p>A rough field guide, assembled over years of grading:</p>
+<p><strong>Reliable starting points:</strong></p>
+<ul>
+<li>good data, competently gathered;</li>
+<li>widely accepted facts;</li>
+<li>testimony from sources with relevant competence — a historian on WWII, a pharmacist on drug interactions;</li>
+<li>claims that are true by definition or necessarily true;</li>
+<li>axioms of the practice you’re working in (with care about how they’re used).</li>
+</ul>
+<p><strong>Unreliable starting points:</strong></p>
+<ul>
+<li>incomplete or cherry-picked data;</li>
+<li>claims widely known to be false, or accepted by almost no one;</li>
+<li>testimony from sources with no relevant competence — fame is not competence, and neither is confidence;</li>
+<li>claims that can’t be established as true or false either way. (Note what this last one means: not that the claim is <em>false</em> — just that it can’t carry weight as a premise, because no one can check it.)</li>
+</ul>
+<p><strong>Kinda-reliable starting points</strong> — the interesting category:</p>
+<ul>
+<li>intuitions and common-sense understandings of how things are;</li>
+<li>what “seems right”;</li>
+<li>samples that happen to reflect your own corner of the world.</li>
+</ul>
+<p>Kinda-reliable premises aren’t worthless — common sense is right a lot — but they can’t bear much weight alone. “We have free will,” “torture is wrong,” “God exists”: each seems right to many people, and for each it’s genuinely unclear what would settle it. Premises like these usually need pinning down before an argument can even get moving — what exactly do we mean by <em>free</em>? — which is precisely the business of the next chapter.</p>
+<p>What makes the reliable ones reliable? They <em>track how things are</em> in some domain. The historian’s testimony about WWII is reliable because her saying it is hooked, through her training and her sources, to what actually happened; good data is reliable because the collection procedure is hooked to the world. A premise deserves granting when something real is holding it up. (What it is for a consideration to count in favor of believing something, and how much, is a question Part III takes up directly, in <a href="08-reasons.html" class="quarto-xref"><span>Responding to reasons — substantive rationality</span></a>.)</p>
+<p>One special case, because you’re in a philosophy course and will meet it weekly: hypothetical premises. Philosophers say “suppose” a lot — suppose two people could swap brains; suppose you woke up plugged into a famous violinist (that one’s coming in the exercises). These premises aren’t even <em>trying</em> to track the facts; as far as we know, nobody has swapped brains. That’s not the point. The reliability of hypothetical reasoning lives entirely in the inference: <em>granting</em> the supposition, does the conclusion really follow? A thought experiment with a wild premise and a tight inference can teach you something true — about identity, or rights, or obligation — because what it tests is the connection, not the premise. Don’t reject a thought experiment for being unrealistic; that’s like rejecting a wind tunnel because it isn’t weather.</p>
+<p>Finally, a warning label for the whole section: watch the wording. <strong>Loaded language</strong> is wording that smuggles an evaluation inside what poses as description. “Government” or “regime”? “Protesters,” “crowd,” or “mob”? “Tax cut” or “tax relief”? Each pair points at the same thing in the world; each member highlights a different verdict on it — and the highlight does argumentative work without ever appearing as a premise, which is exactly the problem. You’ve been granting a conclusion without noticing a claim was made. The test: restate the premise in the flattest language you can manage and see whether it’s still plausible. If the plausibility evaporates with the adjectives, the words were doing the arguing. Political speeches are the natural habitat — inaugural addresses reward this kind of reading — but so are headlines, fundraising emails, and, be honest, your own writing when you’re sure you’re right.</p>
+</section>
+<section id="defeaters-reasons-to-doubt" class="level2">
+<h2 class="anchored" data-anchor-id="defeaters-reasons-to-doubt">Defeaters: reasons to doubt</h2>
+<p>One last tool, light for now, heavy later.</p>
+<p>Suppose your argument is in good shape: plausible premises, honest wiring. “Every pastry I’ve had from Larsen’s has been excellent — a dozen visits, easy. So tomorrow’s croissant will be excellent too.” Reasonable! Now you learn something new: Larsen’s head baker quit last week. Notice what just happened. Your premise is still true — the past pastries were excellent; nobody’s rewriting history. The conclusion hasn’t been disproven — tomorrow’s croissant may yet be sublime. But the <em>support</em> has been damaged. The reasons don’t reach as far as they did five minutes ago.</p>
+<p>That new piece of information is a <strong>defeater</strong>: a consideration that gives you reason to doubt an argument — either reason to doubt a premise, or reason to doubt that the premises still support the conclusion. The two targets are worth keeping apart. A premise-defeater says one of the inputs is wrong (“those visits were actually to Larsen’s other location”). A link-defeater concedes every premise and attacks the wiring (“the baker quit”). The first is the familiar move; the second is the subtle one, and learning to see it is learning something deep: an argument can fail with all of its premises intact.</p>
+<p>Here’s the preview this tool exists for. Some arguments — we’ll meet them in the deduction chapter — have links that <em>cannot</em> be defeated: if the premises are true, the conclusion is guaranteed, and no news from the world can pry them apart. Other arguments — the induction chapter’s entire population — have links that are breakable by design: they make the conclusion likely, not guaranteed, and they stand perpetually exposed to new information. That’s not a flaw; it’s the price of learning about the world from evidence, and the bakery argument was always this kind. The technical word is that such arguments are <em>defeasible</em>, and the induction chapter, in Part IV (<a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>), is largely about living honestly with defeasibility. Before that, in Part III, defeaters turn out to be part of what it means to respond to reasons at all (<a href="08-reasons.html" class="quarto-xref"><span>Responding to reasons — substantive rationality</span></a>).</p>
+<p>For now, the practical habit: whenever you build or accept an argument, ask <em>what would change my mind here?</em> — and mean it. Hunting for defeaters against your own arguments isn’t disloyalty to your beliefs. It’s the whole program of this book pointed at yourself: your narratives generated the argument; defeaters are how the world gets a vote.</p>
+</section>
+<section id="the-toolkit-in-hand" class="level2">
+<h2 class="anchored" data-anchor-id="the-toolkit-in-hand">The toolkit, in hand</h2>
+<p>Count what you now have. You can tell an argument from a fight, an assertion, and an explanation — and you know the question that does the sorting (<em>what is this person trying to convince me of?</em>). You can find a conclusion with indicators or without. You can lay an argument out in standard form, all and only. You can recover the premises nobody said out loud and bracket them charitably. You can map simple, joint, and independent support, spot the subarguments, and find the load-bearing wall. You can grade premises — reliable, kinda, un- — and read past loaded wording. And you can ask, of any argument including your own, what would defeat it.</p>
+<p>That’s the anatomy. What’s still missing is everything that makes anatomy <em>live</em>: the patterns. Which wirings guarantee their conclusions? Which merely support them, and how strongly? How do you argue from one case to another? Those questions belong to Parts II, IV, and V. But first there’s a repair to make that this chapter has quietly needed all along. Every tool above operates on statements, and statements are made of words — and words wobble. “Evil exists” — what counts as <em>evil</em>? “Biased against women” — biased how, by what measure? Before we test stories, we get the words straight. That’s where we go next.</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>David Carl Wilson, <em>A Guide to Good Reasoning: Cultivating Intellectual Virtues</em>, chs.&nbsp;2–3 (open access) — statements and sentence kinds, indicator words, enthymemes, complex arguments, and the principles of loyalty and charity.</li>
+<li>David R. Morrow and Anthony Weston, <em>A Workbook for Arguments</em> — the “A because B” core, plausible premises, and the extended-argument construction method behind this chapter’s mapping-in-reverse advice.</li>
+<li>Monty Python, <a href="https://www.youtube.com/watch?v=ohDB5gbtaEQ">“Argument Clinic”</a> — mere contradiction, demonstrated by professionals.</li>
+<li>John F. Kennedy, <a href="https://www.jfklibrary.org/learn/about-jfk/historic-speeches/address-at-rice-university-on-the-nations-space-effort">address at Rice University on the nation’s space effort</a> (September 12, 1962; <a href="https://www.youtube.com/watch?v=iQV9CAJWlVY">video</a>), and Gil Scott-Heron, “Whitey on the Moon” — paired in the exercises as two arguments about the same question.</li>
+<li>Judith Jarvis Thomson, “A Defense of Abortion,” <em>Philosophy and Public Affairs</em> (1971) — source of the reconstruction exercises, and of the violinist you were warned about.</li>
+</ul>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Monty Python, <a href="https://www.youtube.com/watch?v=ohDB5gbtaEQ">“Argument Clinic”</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The five-way sentence taxonomy is from David Carl Wilson, <em>A Guide to Good Reasoning</em>, ch.&nbsp;2.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Wilson, <em>A Guide to Good Reasoning</em>, ch.&nbsp;3, where charity is developed alongside a principle of <em>loyalty</em> to the arguer’s intent.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cslassiter\.github\.io\/reasoning-textbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../exercises/02-argument-styles-exercises.html" class="pagination-link" aria-label="Exercises: Knowing your voice — argument styles">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Exercises: Knowing your voice — argument styles</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../exercises/03-argument-basics-exercises.html" class="pagination-link" aria-label="Exercises: The anatomy of arguments">
+        <span class="nav-page-text">Exercises: The anatomy of arguments</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Charles Lassiter · Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

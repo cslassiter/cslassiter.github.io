@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Probability — reasoning with the odds – Reasoning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../exercises/07-probability-exercises.html" rel="next">
+<link href="../exercises/06-deduction-exercises.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-70a47bd5681a7291082a5b9f83d58762.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-two-rationalities.html">Part II — Structural rationality: making beliefs fit together</a></li><li class="breadcrumb-item"><a href="../chapters/07-probability.html"><span class="chapter-title">Probability — reasoning with the odds</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Reasoning</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/cslassiter" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Understanding: what reasoning is for</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-understanding.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/01-understanding-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Understanding as the aim</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-argument-styles.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/02-argument-styles-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Knowing your voice — argument styles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-argument-basics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/03-argument-basics-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: The anatomy of arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-language-tools.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Saying what you mean — language tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/04-language-tools-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Saying what you mean — language tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Structural rationality: making beliefs fit together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-two-rationalities.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/05-two-rationalities-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Two kinds of rationality — fitting together and getting it right</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-deduction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/06-deduction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Deduction — when the story has no choice</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-probability.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/07-probability-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Probability — reasoning with the odds</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Substantive rationality: responding to reasons</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reasons.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/08-reasons-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Responding to reasons — substantive rationality</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-narratives.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/09-narratives-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Narratives — how we hold the world</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-values.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Values — what makes things matter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/10-values-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Values — what makes things matter</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Induction: reasoning under risk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-induction.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning under risk — induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/11-induction-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning under risk — induction</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Analogies and metaphors: reasoning by likeness</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-analogies-metaphors.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Analogies and metaphors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/12-analogies-metaphors-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Analogies and metaphors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part VI — Reasoning together</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-reasoning-together.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Reasoning together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/13-reasoning-together-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Reasoning together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
+ <span class="menu-text">Coda</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-coda.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Coda: pulling it together</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exercises/14-coda-exercises.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercises: Coda — pulling it together</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/fallacies.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fallacy index</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/notation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Symbols and notation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/argument-forms.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Argument forms</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-classical-rules-and-their-fine-print" id="toc-the-classical-rules-and-their-fine-print" class="nav-link active" data-scroll-target="#the-classical-rules-and-their-fine-print">The classical rules, and their fine print</a></li>
+  <li><a href="#conditional-probability" id="toc-conditional-probability" class="nav-link" data-scroll-target="#conditional-probability">Conditional probability</a></li>
+  <li><a href="#base-rates-and-the-test-that-lies" id="toc-base-rates-and-the-test-that-lies" class="nav-link" data-scroll-target="#base-rates-and-the-test-that-lies">Base rates and the test that lies</a></li>
+  <li><a href="#bayes-theorem-twice" id="toc-bayes-theorem-twice" class="nav-link" data-scroll-target="#bayes-theorem-twice">Bayes’ theorem, twice</a></li>
+  <li><a href="#the-gamblers-fallacy" id="toc-the-gamblers-fallacy" class="nav-link" data-scroll-target="#the-gamblers-fallacy">The gambler’s fallacy</a></li>
+  <li><a href="#what-the-rules-cant-tell-you" id="toc-what-the-rules-cant-tell-you" class="nav-link" data-scroll-target="#what-the-rules-cant-tell-you">What the rules can’t tell you</a></li>
+  <li><a href="#sources-and-further-reading" id="toc-sources-and-further-reading" class="nav-link" data-scroll-target="#sources-and-further-reading">Sources and further reading</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-two-rationalities.html">Part II — Structural rationality: making beliefs fit together</a></li><li class="breadcrumb-item"><a href="../chapters/07-probability.html"><span class="chapter-title">Probability — reasoning with the odds</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-probability" class="quarto-section-identifier"><span class="chapter-title">Probability — reasoning with the odds</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Your basketball team plays for the conference title on Saturday, and you’d put their chances of winning at about 60%. Later, a friend who roots for the other side asks how likely it is that your team loses. Feeling modest, you say, “Honestly? Fifty-fifty.”</p>
+<p>Your friend doesn’t argue with either number. She just puts them side by side. “Win” and “lose” between them cover every way Saturday can go, since basketball games don’t end in ties, so your confidence in the two should add up to 100%. Yours adds up to 110%. She didn’t need to know anything about basketball to see it, and she isn’t claiming to out-predict you. Neither number is crazy on its own. The pair is: at least one of them has to come down.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>That’s this chapter’s subject. Part II is about structural rationality: whether your attitudes fit together (<a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a>). <a href="06-deduction.html" class="quarto-xref"><span>Deduction — when the story has no choice</span></a> handled fit for all-or-nothing beliefs: believe the premises of a valid argument and you can’t coherently reject its conclusion. But very little of what you believe is all-or-nothing. You’re nearly sure your bike is where you left it, fairly confident the bus will be on time, doubtful the dining hall still has the good cereal. Confidence comes in degrees, and degrees of belief (the <em>credences</em> of <a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a>: how confident you are that something is true, on a scale from 0 to 1) have fit requirements of their own. (A credence of 1 is the most confident you can be, the <em>psychological certainty</em> of <a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a>: a fact about you. It doesn’t make the claim certain in the other sense, impossible to be false; you can be wholly confident of something that turns out wrong.)</p>
+<p>The rules of probability are those requirements. Read that way, they stop being a math-class formality and become a description of what it takes for your confidences to hang together: no credence below 0 or above 1; credences in a claim and in its denial that add up to exactly 1; “and” and “or” handled the way the next section shows; and, when evidence arrives, credences that move to what you were already committed to, given that evidence, a requirement Bayes’ theorem (later in the chapter) lets you compute. Like deduction, the rules never tell you what’s true. They don’t know whether your team will win. They tell you which combinations of confidences can’t all be right, and how far a piece of news has to move you if your beliefs are to keep fitting together.</p>
+<p>One complication first, because the word “probability” does two jobs. When the forecast says there’s a 70% chance of rain tomorrow, it might be telling you something about the world: that on days with conditions like tomorrow’s, it rains about seventy times in a hundred, or, more ambitiously, that tomorrow’s weather genuinely isn’t settled yet. Or it might be telling you how confident the forecaster is. The first is <strong>objective probability</strong>: a feature of the world (how often a kind of event happens, or how open an outcome genuinely is) that holds whatever anyone believes about it. The second is <strong>subjective probability</strong>: a degree of belief, how confident a particular person is that something is true. This is the objective/subjective distinction from <a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a>, applied to probability itself.</p>
+<p>The two kinds obey the same basic rules, and they meet constantly. When you know an objective probability (the die is fair; the disease affects one person in ten) and nothing else bears on the case, a sensible credence takes its cue from it. This chapter reads the rules mostly as requirements on credences, since that’s what makes them part of structural rationality, but its worked cases borrow their numbers from frequencies: how common a disease is, how often a test errs. Where frequencies like those come from (samples, populations, and the ways sampling goes wrong) is the business of induction, the cable to deduction’s chain, which gets its own part (Part IV, <a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>). This chapter builds a tool the cable will need.</p>
+<p>Intuition mangles probability more reliably than almost any other subject, so a small kit of tools goes a long way. Here it is: the classical rules and their fine print, conditional probability, base rates and the test that lies, Bayes’ theorem in two forms, and the gambler’s fallacy.</p>
+<section id="the-classical-rules-and-their-fine-print" class="level2">
+<h2 class="anchored" data-anchor-id="the-classical-rules-and-their-fine-print">The classical rules, and their fine print</h2>
+<p>Start with the classical definition: when every outcome is <em>equally likely</em>, the probability of an event is the number of favorable outcomes over the total. One die, six equally likely faces, so P(rolling a 4) = 1/6. That puts every probability between 0 (no favorable outcomes: it can’t happen) and 1 (every outcome favorable: it must). From there, three rules, for “not,” “and,” and “or” — each with fine print that the textbooks too often drop, and each of which turns into a fallacy when the fine print is ignored.</p>
+<p><strong>The “not” rule.</strong> The probability that something <em>doesn’t</em> happen is whatever’s left over: P(not A) = 1 − P(A) — <em>but only when the outcome you’re treating as “not A” really covers every way A can fail to happen</em>. A fair die shows a 4 one time in six, so it shows something else five times in six. This is the rule the basketball fan at the top of the chapter broke: with no ties possible, “not winning” just <em>is</em> losing, so the two confidences had to add up to 1. Switch sports and the fine print bites. If your soccer team has a 40% chance of winning, its chance of losing is not 60%, because soccer games can end in a draw; “not winning” means losing <em>or</em> drawing. Treat two options as the only two when there’s a third, and you’ve committed the false dichotomy from <a href="04-language-tools.html" class="quarto-xref"><span>Saying what you mean — language tools</span></a>, in numbers.</p>
+<p><strong>The “and” rule.</strong> For two events to <em>both</em> happen, multiply: P(A and B) = P(A) × P(B) — <em>but only when A and B are independent</em>, meaning one happening doesn’t change the odds of the other. Two separate coin flips are independent, so P(two heads) = 1/2 × 1/2 = 1/4. Drawing two cards is <em>not</em> independent: once you’ve drawn and kept the first jack, three jacks remain in fifty-one cards, so the second draw’s odds have changed. For dependent events you need the general form, P(A and B) = P(A) × P(B given A) — the probability of the second <em>given that the first happened</em>.</p>
+<p>Multiplying is also what makes good on a promise from <a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a>. The author in the preface paradox believes each of the book’s claims and also believes the book contains an error somewhere. In all-or-nothing terms that’s an inconsistency. In credences it isn’t: be 99% confident of each of 300 independent claims, and the “and” rule puts your confidence that all 300 are true at 0.99 multiplied by itself 300 times, about 5%. Trusting each claim and expecting a mistake somewhere fit together perfectly.</p>
+<p><strong>The “or” rule.</strong> For <em>either</em> event to happen, add: P(A or B) = P(A) + P(B) — <em>but only when A and B are mutually exclusive</em>, meaning they can’t both occur. P(rolling a 2 or a 5) = 1/6 + 1/6 = 1/3, fine, since one roll can’t be both. But P(drawing a heart or a queen) is not 13/52 + 4/52, because the queen of hearts got counted twice; when events can overlap you have to subtract the overlap back out. Forget the exclusivity condition and you’ll cheerfully compute probabilities greater than 1.</p>
+<p>Those three conditions — a real “everything else” for subtracting from 1, independence for multiplying, exclusivity for adding — are not pedantic footnotes. They are where most probability errors are born.</p>
+</section>
+<section id="conditional-probability" class="level2">
+<h2 class="anchored" data-anchor-id="conditional-probability">Conditional probability</h2>
+<p>The idea the rest of this chapter hangs on is that probabilities change once you <em>condition</em> on new information. Write P(A|B) for “the probability of A given B” — the likelihood of A <em>on the supposition that B is the case</em>. The gap between P(A) and P(A|B) is where most muddled thinking hides.</p>
+<p>The likelihood that a randomly chosen person is a serial killer is vanishingly small. The likelihood <em>given that they are male</em> is still tiny, but higher. The likelihood the other way around — that someone is male <em>given that they are a serial killer</em> — is very high. Three different numbers, and confusing the last two is a specific, dangerous error: <strong>P(A|B) is almost never equal to P(B|A).</strong> Most people are not serial killers given that they’re male, even though most serial killers are male. Your chance of catching a cold is one thing; your chance of catching a cold <em>given that you just spent six hours in a car with someone who has one</em> is quite another. Get in the habit of asking <em>given what?</em></p>
+</section>
+<section id="base-rates-and-the-test-that-lies" class="level2">
+<h2 class="anchored" data-anchor-id="base-rates-and-the-test-that-lies">Base rates and the test that lies</h2>
+<p>Now the payoff, and if you keep only one lesson from this chapter, keep this one. When a test, a symptom, a cue, or a signal points at some hidden fact, you cannot read off the odds from the test’s accuracy alone. You also need the <strong>base rate</strong> — how common the hidden fact is in the population to begin with. Ignore it and you will be confidently, catastrophically wrong.</p>
+<p>Work a case. A disease affects 10% of some population. There’s a test that’s “80% accurate” — it’s right 80% of the time whether you have the disease or not. You test positive. What’s the chance you actually have the disease?</p>
+<p>Almost everyone says 80%. The real answer is about 31%. Here’s why, told the way that makes it obvious — in <strong>natural frequencies</strong>, whole people instead of raw percentages. This is the presentation the psychologist Gerd Gigerenzer showed cuts through the confusion, and this chapter leans on it every time the numbers get slippery.</p>
+<p>Take 100 people from that population:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">Has the disease</th>
+<th style="text-align: center;">No disease</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Test says positive</strong></td>
+<td style="text-align: center;">8 (true positive)</td>
+<td style="text-align: center;">18 (false positive)</td>
+<td style="text-align: center;">26</td>
+</tr>
+<tr class="even">
+<td><strong>Test says negative</strong></td>
+<td style="text-align: center;">2 (false negative)</td>
+<td style="text-align: center;">72 (true negative)</td>
+<td style="text-align: center;">74</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">100</td>
+</tr>
+</tbody>
+</table>
+<p>Follow it row by row. Of the 100 people, 10 have the disease (that’s the base rate) and 90 don’t. Of the 10 who have it, the test correctly flags 8. Of the 90 who don’t, the test is wrong 20% of the time — so it falsely flags 18 of them. Now: you tested positive, so you’re one of the 8 + 18 = 26 people with a positive result. How many of those 26 actually have the disease? Just 8. So your chance is 8/26 ≈ <strong>31%</strong> — not 80%.</p>
+<p>The number that wrecks intuition is that pool of <em>false positives</em>. Because the disease is rare, the large healthy group throws off more false alarms (18) than the small sick group throws off true ones (8), even with a decent test. The rarer the condition, the more a positive result is likely to be a false alarm. This is why doctors don’t (or shouldn’t) treat a single positive screen as a diagnosis, and why “the test is 99% accurate” is not the reassurance or the alarm people take it for until you know the base rate.</p>
+<p>The grid you just read is a <strong>confusion matrix</strong> — a two-by-two of what’s true against what the test says, sorting every case into true positive, false positive, false negative, true negative. Build one whenever a signal points at a fact and you want to know what a positive reading is really worth. The one calculation to remember: the chance a positive is real is the true positives over <em>all</em> the positives, TP / (TP + FP).</p>
+<p>The mistake of skipping the base rate is common enough to have a name: <strong>base-rate neglect</strong> — fixating on the specific, vivid signal (the positive test, the matching description) and ignoring the boring background statistic that should anchor the whole judgment. It’s not a stupidity; it’s a default setting of the human mind, and knowing that is half the defense.</p>
+</section>
+<section id="bayes-theorem-twice" class="level2">
+<h2 class="anchored" data-anchor-id="bayes-theorem-twice">Bayes’ theorem, twice</h2>
+<p>The confusion-matrix reasoning has a formula behind it, and the formula is worth seeing because it works when the numbers aren’t round. It’s <strong>Bayes’ theorem</strong>, and it tells you how to update the probability of a hypothesis when evidence comes in:</p>
+<p><span class="math display">\[
+P(A|B) = \frac{P(B|A) \times P(A)}{P(B)}
+\]</span></p>
+<p>Read the pieces in plain language. P(A) is the <strong>prior</strong> — how likely the hypothesis was <em>before</em> the evidence (the base rate: 10%). P(B|A) is the <strong>likelihood</strong> — how expected the evidence is <em>if</em> the hypothesis holds (a true positive: 80%). P(B) is how expected the evidence is <em>overall</em>, counting every way it could occur. And P(A|B), the thing you want, is the <strong>posterior</strong> — the updated probability of the hypothesis given the evidence.</p>
+<p>Run the disease case through it. The denominator P(B) — the overall chance of a positive result — is the true positives plus the false positives: (0.80 × 0.10) + (0.20 × 0.90) = 0.08 + 0.18 = 0.26. So:</p>
+<p><span class="math display">\[
+P(\text{disease}|\text{positive}) = \frac{0.80 \times 0.10}{0.26} = \frac{0.08}{0.26} \approx 0.31
+\]</span></p>
+<p>Same 31%. The formula and the 100-people grid are the same reasoning in two costumes — and if you ever find the formula slippery, translate it back into whole people, which never lies.</p>
+<p>There’s a second way to write Bayes that many people find easier to carry in their head: the <strong>odds form</strong>. Instead of probabilities, work with odds, and updating becomes a single multiplication:</p>
+<p><span class="math display">\[
+\text{posterior odds} = \text{prior odds} \times \text{likelihood ratio}
+\]</span></p>
+<p>The <strong>prior odds</strong> are the hypothesis’s odds before the evidence — for our disease, 10 sick to 90 healthy, i.e.&nbsp;1 to 9. The <strong>likelihood ratio</strong> is how much <em>more</em> expected the evidence is under the hypothesis than against it: here, the test fires positive 80% of the time in the sick and 20% of the time in the healthy, a ratio of 0.80 / 0.20 = 4. So a positive result is four times as expected from a sick person as from a healthy one. Multiply:</p>
+<p><span class="math display">\[
+\text{posterior odds} = \frac{1}{9} \times 4 = \frac{4}{9}
+\]</span></p>
+<p>Odds of 4 to 9 means 4 chances the disease is present for every 9 it isn’t — that is, 4 out of 13, which is once again about <strong>31%</strong>. The odds form makes the moral vivid: your evidence multiplied the odds by 4, but it started from such long odds (1 to 9) that even a fourfold boost leaves the disease more likely absent than present. Weak priors swallow decent evidence. That’s base-rate neglect stated as arithmetic.</p>
+</section>
+<section id="the-gamblers-fallacy" class="level2">
+<h2 class="anchored" data-anchor-id="the-gamblers-fallacy">The gambler’s fallacy</h2>
+<p>Independence, from the “and” rule, has a famous casualty. The <strong>gambler’s fallacy</strong> is believing that in a run of independent events, past outcomes change the odds of the next one — that after five reds the roulette wheel is “due” for black, or after a string of heads the coin owes you a tails. It owes you nothing. If the events are genuinely independent, the coin has no memory; the next flip is 50/50 no matter what came before. (The flip side is just as wrong: thinking a “hot” coin will keep coming up heads.) The whole error is forgetting the independence condition on multiplying probabilities — treating events that don’t affect each other as if they did.</p>
+</section>
+<section id="what-the-rules-cant-tell-you" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-rules-cant-tell-you">What the rules can’t tell you</h2>
+<p>Go back to the 100 people one last time and ask where the numbers came from. The 10% base rate came from someone counting cases in some population. The 80% came from someone checking the test against people whose condition was already known. The rules took those numbers as given and told you, with no wiggle room, what they add up to, and it isn’t 80%. That’s a real achievement: base-rate neglect is a failure of fit, and the rules catch it every time. But be exact about what they leave open.</p>
+<p>They don’t tell you where to start. Two people can hold perfectly coherent credences, update on the same positive test exactly as Bayes’ theorem requires, and still end up far apart, because one started from a prior of 1 in 10 and the other from 1 in 2. The theorem turns a prior into a posterior. It has nothing to say about which prior was reasonable.</p>
+<p>They don’t tell you which likelihoods to trust. “The test is 80% accurate” is a claim about the world, and it can be wrong: the study behind it was small, or it was run on sicker patients than you, or it was run by the people selling the test. The rules will process a bad likelihood as smoothly as a good one.</p>
+<p>And they don’t tell you what counts as evidence in the first place. A detective who treats a suspect’s nervousness as a sign of guilt has already assumed that nervousness is more common among the guilty than among the innocent, which may be true, or may be a story about what guilty people look like. Which features of a situation show up to you as relevant at all is a question the rules never ask.</p>
+<p>This is structural rationality’s signature limit, from <a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a>, now in numbers: coherence tells you <em>that</em> something has to give, never <em>which</em>. If your credences in a win and a loss add up to 110%, the “not” rule says at least one of them is too high; it doesn’t say which. If a positive test collides with your confidence that you’re healthy, the rules say how the two must combine, but whether to trust the result or suspect that the lab mixed up the samples is a question about the reasons you have. Deduction split the same way: <em>does the conclusion follow?</em> was structural, <em>are the premises true?</em> substantive. Probability’s version of the split: <em>do your credences fit together, and did you update the way the rules require?</em> is structural; <em>were those the right priors and likelihoods to have, given your evidence?</em> is substantive. A person whose credences fit together flawlessly can still believe absurd things, if they started from absurd priors and let only friendly evidence count.</p>
+<p>So the rules are necessary and nowhere near sufficient, and two later parts of the book pick up where they stop. Where base rates and likelihoods come from (samples, populations, and the ways sampling goes wrong) is induction’s business, in Part IV (<a href="11-induction.html" class="quarto-xref"><span>Reasoning under risk — induction</span></a>). The deeper question comes first. The probability rules fix how your credences must fit together and how they must move; they can’t fix where you start or what counts as evidence. That’s the substantive question, and Part III opens with it: not whether your beliefs fit, but whether they answer to the reasons you have (<a href="08-reasons.html" class="quarto-xref"><span>Responding to reasons — substantive rationality</span></a>).</p>
+</section>
+<section id="sources-and-further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sources-and-further-reading">Sources and further reading</h2>
+<ul>
+<li>Gerd Gigerenzer, <em>Calculated Risks: How to Know When Numbers Deceive You</em> (New York: Simon &amp; Schuster, 2002) — natural frequencies as an antidote to base-rate neglect; the source of this chapter’s whole-people method.</li>
+<li>Julian Baggini and Peter S. Fosl, <em>The Philosopher’s Toolkit: A Compendium of Philosophical Concepts and Methods</em>, 2nd ed.&nbsp;(Wiley-Blackwell, 2010), §1.11, “Certainty and probability” — a short account of objective and subjective probability, the distinction drawn at the top of this chapter.</li>
+<li>Alan Hájek, “Interpretations of Probability,” <em>Stanford Encyclopedia of Philosophy</em> (first published 2002; substantive revision 2023), <a href="https://plato.stanford.edu/entries/probability-interpret/" class="uri">https://plato.stanford.edu/entries/probability-interpret/</a> — the standard survey of what probabilities <em>are</em> (frequencies, chances, degrees of belief, and more).</li>
+</ul>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="05-two-rationalities.html" class="quarto-xref"><span>Two kinds of rationality — fitting together and getting it right</span></a> mentions, in a footnote, the classic argument that a mismatch like this is a real defect and not just a slip of bookkeeping (the <em>Dutch book argument</em>). This chapter doesn’t rely on it. The point here is only that the two numbers can’t both stand.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cslassiter\.github\.io\/reasoning-textbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../exercises/06-deduction-exercises.html" class="pagination-link" aria-label="Exercises: Deduction — when the story has no choice">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Exercises: Deduction — when the story has no choice</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../exercises/07-probability-exercises.html" class="pagination-link" aria-label="Exercises: Probability — reasoning with the odds">
+        <span class="nav-page-text">Exercises: Probability — reasoning with the odds</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Charles Lassiter · Licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
